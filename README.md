@@ -4,13 +4,22 @@ Does every smooth space curve lift to characteristic zero even **if arbitrary ra
 
 [Read the statement](Challenge.lean) · [Read the proof endpoint](Solution.lean) · [Import the proof library](ElliaHartshorneC.lean) · [See the construction](HartshorneC/Geometric.lean) · [Check the metadata](formalization.yaml)
 
-## The theorem
+## Corollary 2 of the accompanying notes — the exact statement proved in Lean
 
-For every prime $p$ there exist an algebraically closed field $k$ of characteristic $p$ and a closed immersion $i\colon C\hookrightarrow\mathbf P^3_k$ of a nonempty smooth geometrically integral curve with the following property.
+In *Smooth space curves with no embedded lifting to characteristic zero*, **Corollary 2** is the statement of [`HartshorneC.ellia_hartshorne_conjecture_c`](Solution.lean). [Challenge.lean](Challenge.lean) gives its independent formulation.
 
-For **every** field extension $k\to K$ and **every** characteristic-zero discrete valuation ring $R$ with residue field $K=R/\mathfrak m_R$, no closed subscheme of $\mathbf P^3_R$ flat over $R$ has embedded special fibre $i_K$. The same embedding also excludes every characteristic-zero Noetherian local domain with residue field $K$. No bound on ramification, completeness assumption or choice of coefficient ring enters the statement.
+For every prime $p$ there exist an algebraically closed field $k$ of characteristic $p$, a nonempty scheme $C$ and a closed immersion $i\colon C\hookrightarrow\mathbf P^3_k$ such that $C$ is smooth of dimension one over $k$ and geometrically integral. The same embedding satisfies both assertions below.
 
-The order of the quantifiers matters. One curve is chosen before the residue extension and the lifting ring. A smooth embedded lift would in particular be flat. The question concerns the embedding. Forgetting the embedding gives a different deformation problem.
+For every field extension $f\colon k\hookrightarrow K$ and every surjective ring homomorphism $R\twoheadrightarrow K$, no closed immersion $j\colon\mathcal X\hookrightarrow\mathbf P^3_R$ with $\mathcal X$ flat over $R$ has embedded special fibre $i_K$ in either of the following cases.
+
+1. $R$ is a discrete valuation ring of characteristic zero, with arbitrary ramification.
+2. $R$ is a Noetherian local integral domain of characteristic zero.
+
+### Why Theorem 1 of the notes implies Corollary 2
+
+Theorem 1 constructs a smooth geometrically integral curve $C_0$ over $\mathbf F_p$ and rules out embedded lifting over any integral scheme of generic characteristic zero after every field extension. Take $k=\overline{\mathbf F}_p$ and $C=(C_0)_k$. For either class of rings, $\operatorname{Spec}R$ is integral, its generic field has characteristic zero, and the surjection identifies its residue field with $K$. A proposed lift of $i_K$ would therefore lift $(C_0)_K$ over that integral scheme, contradicting Theorem 1.
+
+The Lean proof establishes Corollary 2 directly over an algebraically closed field. The prime-field construction and the Hilbert scheme assertion of Theorem 1 lie outside the Lean declaration.
 
 ### How to read the Lean statement
 
@@ -29,7 +38,7 @@ In [Challenge.lean](Challenge.lean), `red : R →+* K` is a unital ring homomorp
 
 The closed immersion supplies projectivity. The [comparison of projective models](HartshorneC/ProjectiveModel.lean) respects both base maps and coefficient changes. All schemes and geometric predicates in the challenge use Mathlib.
 
-## The proof
+## The Lean proof of Corollary 2
 
 The idea is to encode incidences that force the characteristic in the divisor class of a **single smooth curve**. A hypothetical lift supplies just one line bundle. Recovering two separate families of lines from it is the essential step.
 
@@ -73,7 +82,7 @@ After $e$ steps the separate divisors give the marked lines and crossing section
 
 [Recovery](HartshorneC/Recovery.lean) · [Finite orders](HartshorneC/PolynomialLift.lean) · [Valuation](HartshorneC/Ramification.lean) · [Local domains](HartshorneC/Specialization.lean) · [Assembly](HartshorneC/Geometric.lean)
 
-## Relation to the Hilbert scheme
+## How Corollary 2 implies Ellia and Hartshorne’s Hilbert scheme conclusion
 
 Ellia and Hartshorne allow a flat family of closed subschemes in $\mathbf P^3_T$ over an integral scheme $T$ whose generic point has characteristic zero. The following **informal argument** deduces their conclusion from the Lean theorem. It uses the Hilbert scheme and its universal family, which lie outside the Lean declaration.
 
