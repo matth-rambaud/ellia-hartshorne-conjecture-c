@@ -1,6 +1,6 @@
 module
 
-public import HartshorneC
+public import ElliaHartshorneC
 
 @[expose] public section
 

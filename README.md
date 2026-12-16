@@ -1,14 +1,14 @@
 # Smooth space curves with no embedded lift to characteristic zero
 
-**Does every smooth space curve lift to characteristic zero if arbitrary ramification is allowed?** The answer is **no in every prime characteristic**, including characteristic two.
+Does every smooth space curve lift to characteristic zero even **if arbitrary ramification is allowed?** The answer is **no in every prime characteristic**, including characteristic two.
 
-[Read the statement](Challenge.lean) · [Read the proof endpoint](Solution.lean) · [See the construction](HartshorneC/Geometric.lean) · [Check the metadata](formalization.yaml)
+[Read the statement](Challenge.lean) · [Read the proof endpoint](Solution.lean) · [Import the proof library](ElliaHartshorneC.lean) · [See the construction](HartshorneC/Geometric.lean) · [Check the metadata](formalization.yaml)
 
 ## The theorem
 
 For every prime $p$ there exist an algebraically closed field $k$ of characteristic $p$ and a closed immersion $i\colon C\hookrightarrow\mathbf P^3_k$ of a nonempty smooth geometrically integral curve with the following property.
 
-For **every** field extension $k\to K$ and **every** characteristic-zero discrete valuation ring $R$ with a surjection $R\to K$, no closed subscheme of $\mathbf P^3_R$ flat over $R$ has embedded special fibre $i_K$. The same embedding also excludes every characteristic-zero Noetherian local domain with such a surjection. No bound on ramification, completeness assumption or choice of coefficient ring enters the statement.
+For **every** field extension $k\to K$ and **every** characteristic-zero discrete valuation ring $R$ with residue field $K=R/\mathfrak m_R$, no closed subscheme of $\mathbf P^3_R$ flat over $R$ has embedded special fibre $i_K$. The same embedding also excludes every characteristic-zero Noetherian local domain with residue field $K$. No bound on ramification, completeness assumption or choice of coefficient ring enters the statement.
 
 The order of the quantifiers matters. One curve is chosen before the residue extension and the lifting ring. A smooth embedded lift would in particular be flat. The question concerns the embedding. Forgetting the embedding gives a different deformation problem.
 
@@ -25,7 +25,9 @@ The declaration compared by [comparator.json](comparator.json) is `HartshorneC.e
 | `HasFlatEmbeddedLift` | A closed immersion over the lifting ring, flat over its base, and a Cartesian square giving the specified embedded fibre |
 | `NoCharZeroLift` and `NoLocalLift` | The two universal nonexistence statements above |
 
-The surjection to the field identifies the residue field. The closed immersion supplies projectivity. The [comparison of projective models](HartshorneC/ProjectiveModel.lean) respects both base maps and coefficient changes. All schemes and geometric predicates in the challenge use Mathlib.
+In [Challenge.lean](Challenge.lean), `red : R →+* K` is a unital ring homomorphism. The next hypothesis, `Function.Surjective red`, makes its kernel a maximal ideal. Since $R$ is local, this ideal is $\mathfrak m_R$. Thus $K\simeq R/\mathfrak m_R$ has characteristic $p$. The inclusion $k\hookrightarrow K$ extends the field of definition of the special fibre. The generic fibre is over $\operatorname{Frac}(R)$, which has characteristic zero.
+
+The closed immersion supplies projectivity. The [comparison of projective models](HartshorneC/ProjectiveModel.lean) respects both base maps and coefficient changes. All schemes and geometric predicates in the challenge use Mathlib.
 
 ## The proof
 
@@ -73,22 +75,23 @@ After $e$ steps the separate divisors give the marked lines and crossing section
 
 ## Relation to the Hilbert scheme
 
-The following is an **informal consequence** of the local-domain conclusion. It explains the connection with the second formulation of Conjecture C on page 75. It is outside the Lean declaration.
+Ellia and Hartshorne allow a flat family of closed subschemes in $\mathbf P^3_T$ over an integral scheme $T$ whose generic point has characteristic zero. The following **informal argument** deduces their conclusion from the Lean theorem. It uses the Hilbert scheme and its universal family, which lie outside the Lean declaration.
 
 Let $\mathcal H$ be the Hilbert scheme of $\mathbf P^3_{\mathbf Z}$ for the Hilbert polynomial of $C$, and let $x$ be the image of the given $k$-point. Suppose that $x$ lies in the closure of the characteristic-zero fibre. Since $\mathcal H$ is Noetherian, some characteristic-zero point $\eta$ specializes to $x$. For example, take the generic point of a horizontal irreducible component through $x$.
 
 The point $x$ need not have residue field $k$. Choose a [Cohen ring](https://stacks.math.columbia.edu/tag/0328) $W$ with residue field $k$. The map $\mathcal H_W\to\mathcal H$ is flat because $W$ is torsion-free over $\mathbf Z$. The given curve defines a $k$-rational point $x'$ of the special fibre over $x$. By [lifting generalizations along flat morphisms](https://stacks.math.columbia.edu/tag/03HV), some $\eta'$ over $\eta$ specializes to $x'$. The local ring at $x'$ of the reduced closure of $\eta'$ in $\mathcal H_W$ is a characteristic-zero Noetherian local domain with residue field $k$. Pulling back the universal family gives the forbidden embedded lift.
 
-Thus every component through $x$ is vertical over $p$. In particular such a component contains a smooth geometrically integral curve. This argument uses the existence of the Hilbert scheme and its universal family in addition to the Lean theorem.
+Consequently every component through $x$ is vertical over $p$ and contains a smooth geometrically integral curve. Any embedded lifting over an integral scheme would put $x$ in the horizontal closure. Indeed, take a valuation ring of the function field dominating the local ring at the given point. Over that ring the pulled-back family is [of finite presentation](https://stacks.math.columbia.edu/tag/053E) by flatness and finite type. Its Hilbert map specializes a characteristic-zero point to $x$.
+
+These two directions also explain the field quantifier. For any smooth witness, passing to an algebraic closure leaves the underlying Hilbert point unchanged. Thus the existence statement is equivalent with or without the requirement that the field be algebraically closed.
 
 One can also obtain a witness over **some finite extension** of $\mathbf F_p$ by ordinary algebraic geometry. Restrict the universal family to the reduced closure of $x$ in $\mathcal H_{\mathbf F_p}$ and remove the horizontal components of $\mathcal H$ there. The generic fibre is geometrically integral and smooth because this holds after extending to $k$. After shrinking, the fibres are [geometrically irreducible](https://stacks.math.columbia.edu/tag/0559) and smooth, using [the fibre criterion](https://stacks.math.columbia.edu/tag/01V9) and properness to remove the image of the nonsmooth locus. Their common Hilbert polynomial has degree one. A closed point in this nonempty open has [finite residue field](https://stacks.math.columbia.edu/tag/00FV) and still lies outside the horizontal closure. Any characteristic-zero lift after a field extension would put it back in that closure. This argument gives no bound on the residue degree and does not establish descent to $\mathbf F_p$.
 
 ## Scope and sources
 
 * Philippe Ellia and Robin Hartshorne, [*Smooth specializations of space curves: questions and examples*](https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75), in *Commutative Algebra and Algebraic Geometry*, vol. 206 (1999), pp. 53–79, Conjecture C, p. 75. The printed conjecture asks for examples over a field in each positive characteristic and interprets the problem via the Hilbert scheme. The same page proposes an approach using Conjecture B′. Here the containing surface is smooth and the obstruction comes from a divisor class.
-* Robin Hartshorne, [*Deformation Theory*](https://doi.org/10.1007/978-1-4419-1596-2), Remark 22.3.1 and the discussion following Remark 22.3.2. Obstructing a lift over one fixed unramified ring alone would leave the ramified case open. The proof above uses the valuation of $p$ in each proposed ring.
 * The project manuscript *Smooth space curves with no embedded lifting to characteristic zero* (16 December 2026) supplies the direct two-divisor argument. This adaptation uses the smaller two-row configuration, generic coefficients and uniform local formulas. The field in the proof can be transcendental over the prime field. The theorem neither specifies $\mathbf F_p$ as the field of definition nor quantifies over every algebraically closed field of characteristic $p$. It gives no numerical degree or genus.
-* The selected declaration does not formalize a statement about Hilbert scheme components, arbitrary non-Noetherian bases or the first Witt lifting step. In particular, when $p=2$ and $e=1$, the contradiction uses length three. It leaves lifting modulo four open for this embedding. The argument is independent of Conjecture B′ and of the separate projection approach.
+* The selected declaration does not formalize a statement about Hilbert scheme components or arbitrary non-Noetherian bases. The argument is independent of Conjecture B′ and of the separate projection approach.
 * The solution builds on [Mathlib](https://github.com/leanprover-community/mathlib4/tree/6b934b0b2183659763bd0716608b0d4dd9a81cb4) and the [Stacks Lean development](https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e). For background see the Stacks Project on [Cartier divisors](https://stacks.math.columbia.edu/tag/01WX) and [domination by a DVR](https://stacks.math.columbia.edu/tag/00PH). The project-specific construction and proof live in this repository. No external mathematical assertions are added as axioms.
 
 ## Reproduce the check

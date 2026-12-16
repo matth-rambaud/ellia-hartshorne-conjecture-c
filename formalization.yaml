@@ -38,17 +38,11 @@ sources:
     location: "Commutative Algebra and Algebraic Geometry, vol. 206 (1999), pp. 53–79, Conjecture C"
     relationship: background
     note: "The question is taken in its embedded lifting formulation with arbitrary ramification."
-  - title: "Deformation Theory"
-    authors: [Robin Hartshorne]
-    type: book
-    id: "10.1007/978-1-4419-1596-2"
-    location: "Remark 22.3.1 and the discussion of lifting following Remark 22.3.2"
-    relationship: background
   - title: "The Stacks Project"
     authors: [The Stacks Project Authors]
     type: other
     id: "https://stacks.math.columbia.edu/"
-    location: "Tags 00PH, 01WX, 0328, 03HV, 0559, 01V9 and 00FV"
+    location: "Tags 00PH, 01WX, 0328, 03HV, 053E, 0559, 01V9 and 00FV"
     relationship: background
     note: "Domination by a DVR, Cartier divisors and the informal Hilbert scheme argument using a Cohen ring, flat base change and specialization to a closed point."
 
@@ -65,7 +59,7 @@ status:
     characteristic. Lifts are flat closed subschemes with the specified
     Cartesian special fibre after any field extension. This concerns embedded
     lifting, with no assertion about abstract lifting, descent to the prime
-    field, a prescribed degree or genus, or the first Witt step.
+    field, or a prescribed degree or genus.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
@@ -94,8 +88,7 @@ fidelity:
     The adapted argument works over an algebraic closure of a function field
     over the algebraic closure of the prime field. The selected theorem
     explicitly treats DVRs and Noetherian local domains. The manuscript also
-    discusses finite-order obstructions, descent, the closure in the Hilbert
-    scheme and more general bases. These refinements are not asserted by the
+    discusses descent, the closure in the Hilbert scheme and more general bases. These refinements are not asserted by the
     selected declaration.
 
 review:
