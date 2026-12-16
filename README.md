@@ -21,6 +21,14 @@ Theorem 1 constructs a smooth geometrically integral curve $C_0$ over $\mathbf F
 
 The Lean proof establishes Corollary 2 directly over an algebraically closed field. The prime-field construction and the Hilbert scheme assertion of Theorem 1 lie outside the Lean declaration.
 
+### Why Corollary 2 implies Ellia and Hartshorne’s Conjecture C
+
+This deduction from `NoLocalLift` is given in §1.4 of the notes. It is outside the Lean formalization. Fix $p$ and take $k,C,i$ from Corollary 2. A proposed flat embedded lifting over an integral scheme $T$ at a point $t$ gives one over $B=\mathcal O_{T,t}$, a characteristic-zero local domain with residue field $k$. If $B$ is Noetherian this already contradicts Corollary 2 with $K=k$.
+
+For arbitrary $B$, take a valuation ring $V$ of its fraction field dominating $B$. Its residue field $K$ extends $k$. The pulled-back family has special fibre $i_K$ and is [of finite presentation](https://stacks.math.columbia.edu/tag/053E). Write $V$ as the directed union of its finitely generated $\mathbf Z$-subalgebras. Descend the [family and its map to projective space](https://stacks.math.columbia.edu/tag/01ZL), the [closed immersion](https://stacks.math.columbia.edu/tag/01ZP) and [flatness](https://stacks.math.columbia.edu/tag/04AI) to one such subalgebra $A$.
+
+The image of $A$ in $K$ may be too small. Choose a [Cohen ring](https://stacks.math.columbia.edu/tag/0328) $W$ with residue field $K$. Localize $A\otimes_{\mathbf Z}W$ at the kernel of its natural surjection to $K$. The resulting ring $D$ is Noetherian and flat over $W$ because $A$ is of finite type and torsion-free over $\mathbf Z$. Hence $D[1/p]$ is nonzero. Quotient $D$ by a prime avoiding $p$ to obtain a characteristic-zero Noetherian local domain $R$ with residue field $K$. The map $A\to R\to K$ is the original $A\to V\to K$, so the descended family over $R$ has embedded special fibre $i_K$. This contradicts Corollary 2.
+
 ### How to read the Lean statement
 
 The declaration compared by [comparator.json](comparator.json) is `HartshorneC.ellia_hartshorne_conjecture_c`. Its only inputs are a natural number and a proof that it is prime. All geometric objects are constructed in the proof.
@@ -82,7 +90,7 @@ After $e$ steps the separate divisors give the marked lines and crossing section
 
 [Recovery](HartshorneC/Recovery.lean) · [Finite orders](HartshorneC/PolynomialLift.lean) · [Valuation](HartshorneC/Ramification.lean) · [Local domains](HartshorneC/Specialization.lean) · [Assembly](HartshorneC/Geometric.lean)
 
-## How Corollary 2 implies Ellia and Hartshorne’s Hilbert scheme conclusion
+## The separate Hilbert scheme formulation of Conjecture C
 
 Ellia and Hartshorne allow a flat family of closed subschemes in $\mathbf P^3_T$ over an integral scheme $T$ whose generic point has characteristic zero. The following **informal argument** deduces their conclusion from the Lean theorem. It uses the Hilbert scheme and its universal family, which lie outside the Lean declaration.
 
