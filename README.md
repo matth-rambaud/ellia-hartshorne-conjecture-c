@@ -105,12 +105,17 @@ The second command prints the axiom list of the selected declaration. The expect
 
 The optional [audit script](scripts/audit.py) compares the shared source text, checks the local import graph and requests Lean's transitive axiom reports for 19 declarations. It is a reproducibility check. A separate [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical verification for a responsible author or maintainer.
 
-To compare the elaborated statements and replay the proof locally, the pinned toolchain also supports the following commands after a build. Allow several gigabytes for the temporary exports.
+To compare the elaborated statements and replay the proof locally, run the following commands after a build. Allow several gigabytes for the temporary exports. The export list includes the theorem, permitted axioms and the kernel constants required by [the pinned Lake Comparator](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/lean/lake/Lake/CLI/Check.lean#L633-L693).
 
 ```sh
 out=$(mktemp -d)
 for file in Challenge Solution; do
-  lake env leanexport "$file" -- HartshorneC.ellia_hartshorne_conjecture_c > "$out/$file.ndjson"
+  lake env leanexport "$file" -- Quot Quot.mk Quot.lift Quot.ind \
+    HartshorneC.ellia_hartshorne_conjecture_c propext Quot.sound Classical.choice \
+    Nat.add Nat.sub Nat.mul Nat.pow Nat.gcd Nat.div Nat.mod Nat.beq Nat.ble \
+    Nat.land Nat.lor Nat.xor Nat.shiftLeft Nat.shiftRight String.ofList \
+    Char.ofNat List eagerReduce Nat String String.mk Char optParam autoParam \
+    semiOutParam outParam > "$out/$file.ndjson"
 done
 lake comparator --config comparator.json \
   --challenge-from-export "$out/Challenge.ndjson" \
