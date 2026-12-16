@@ -71,9 +71,21 @@ After $e$ steps the separate divisors give the marked lines and crossing section
 
 [Recovery](HartshorneC/Recovery.lean) · [Finite orders](HartshorneC/PolynomialLift.lean) · [Valuation](HartshorneC/Ramification.lean) · [Local domains](HartshorneC/Specialization.lean) · [Assembly](HartshorneC/Geometric.lean)
 
+## Relation to the Hilbert scheme
+
+The following is an **informal consequence** of the local-domain conclusion. It explains the connection with the second formulation of Conjecture C on page 75. It is outside the Lean declaration.
+
+Let $\mathcal H$ be the Hilbert scheme of $\mathbf P^3_{\mathbf Z}$ for the Hilbert polynomial of $C$, and let $x$ be the image of the given $k$-point. Suppose that $x$ lies in the closure of the characteristic-zero fibre. Since $\mathcal H$ is Noetherian, some characteristic-zero point $\eta$ specializes to $x$. For example, take the generic point of a horizontal irreducible component through $x$.
+
+The point $x$ need not have residue field $k$. Choose a [Cohen ring](https://stacks.math.columbia.edu/tag/0328) $W$ with residue field $k$. The map $\mathcal H_W\to\mathcal H$ is flat because $W$ is torsion-free over $\mathbf Z$. The given curve defines a $k$-rational point $x'$ of the special fibre over $x$. By [lifting generalizations along flat morphisms](https://stacks.math.columbia.edu/tag/03HV), some $\eta'$ over $\eta$ specializes to $x'$. The local ring at $x'$ of the reduced closure of $\eta'$ in $\mathcal H_W$ is a characteristic-zero Noetherian local domain with residue field $k$. Pulling back the universal family gives the forbidden embedded lift.
+
+Thus every component through $x$ is vertical over $p$. In particular such a component contains a smooth geometrically integral curve. This argument uses the existence of the Hilbert scheme and its universal family in addition to the Lean theorem.
+
+One can also obtain a witness over **some finite extension** of $\mathbf F_p$ by ordinary algebraic geometry. Restrict the universal family to the reduced closure of $x$ in $\mathcal H_{\mathbf F_p}$ and remove the horizontal components of $\mathcal H$ there. The generic fibre is geometrically integral and smooth because this holds after extending to $k$. After shrinking, the fibres are [geometrically irreducible](https://stacks.math.columbia.edu/tag/0559) and smooth, using [the fibre criterion](https://stacks.math.columbia.edu/tag/01V9) and properness to remove the image of the nonsmooth locus. Their common Hilbert polynomial has degree one. A closed point in this nonempty open has [finite residue field](https://stacks.math.columbia.edu/tag/00FV) and still lies outside the horizontal closure. Any characteristic-zero lift after a field extension would put it back in that closure. This argument gives no bound on the residue degree and does not establish descent to $\mathbf F_p$.
+
 ## Scope and sources
 
-* Philippe Ellia and Robin Hartshorne, [*Smooth specializations of space curves: questions and examples*](https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75), in *Commutative Algebra and Algebraic Geometry*, vol. 206 (1999), pp. 53–79, Conjecture C. We address the question in the arbitrary-ramification embedded lifting formulation supplied for this project. The statement review used that formulation and the project manuscript. Page 75 was unavailable in the book preview during this review.
+* Philippe Ellia and Robin Hartshorne, [*Smooth specializations of space curves: questions and examples*](https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75), in *Commutative Algebra and Algebraic Geometry*, vol. 206 (1999), pp. 53–79, Conjecture C, p. 75. The printed conjecture asks for examples over a field in each positive characteristic and interprets the problem via the Hilbert scheme. The same page proposes an approach using Conjecture B′. Here the containing surface is smooth and the obstruction comes from a divisor class.
 * Robin Hartshorne, [*Deformation Theory*](https://doi.org/10.1007/978-1-4419-1596-2), Remark 22.3.1 and the discussion following Remark 22.3.2. Obstructing a lift over one fixed unramified ring alone would leave the ramified case open. The proof above uses the valuation of $p$ in each proposed ring.
 * The project manuscript *Smooth space curves with no embedded lifting to characteristic zero* (16 December 2026) supplies the direct two-divisor argument. This adaptation uses the smaller two-row configuration, generic coefficients and uniform local formulas. The field in the proof can be transcendental over the prime field. The theorem neither specifies $\mathbf F_p$ as the field of definition nor quantifies over every algebraically closed field of characteristic $p$. It gives no numerical degree or genus.
 * The selected declaration does not formalize a statement about Hilbert scheme components, arbitrary non-Noetherian bases or the first Witt lifting step. In particular, when $p=2$ and $e=1$, the contradiction uses length three. It leaves lifting modulo four open for this embedding. The argument is independent of Conjecture B′ and of the separate projection approach.
@@ -92,6 +104,21 @@ python3 scripts/audit.py
 The second command prints the axiom list of the selected declaration. The expected list contains only `propext`, `Classical.choice` and `Quot.sound`. A build of the proof alone can use `lake build Solution`. The separate `Challenge.lean` file contains one deliberate `sorry` in the statement for Comparator. It is outside the solution's import graph. The solution and its project dependencies contain no proof holes.
 
 The optional [audit script](scripts/audit.py) compares the shared source text, checks the local import graph and requests Lean's transitive axiom reports for 19 declarations. It is a reproducibility check. A separate [manual preflight workflow](.github/workflows/palomar-preflight.yml) runs Palomar's full mechanical verification for a responsible author or maintainer.
+
+To compare the elaborated statements and replay the proof locally, the pinned toolchain also supports the following commands after a build. Allow several gigabytes for the temporary exports.
+
+```sh
+out=$(mktemp -d)
+for file in Challenge Solution; do
+  lake env leanexport "$file" -- HartshorneC.ellia_hartshorne_conjecture_c > "$out/$file.ndjson"
+done
+lake comparator --config comparator.json \
+  --challenge-from-export "$out/Challenge.ndjson" \
+  --solution-from-export "$out/Solution.ndjson"
+lake env con-ron --verified --jobs=8 "$out/Solution.ndjson"
+```
+
+These commands use local exports. Palomar builds and protects its own copies independently.
 
 ## Provenance
 

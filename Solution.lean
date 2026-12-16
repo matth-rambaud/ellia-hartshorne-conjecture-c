@@ -8,13 +8,8 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace HartshorneC
 
-/-- A flat embedded lift over a characteristic-zero Noetherian local domain
-is excluded as well, even after any further extension of the residue field. -/
-def NoLocalLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
-  ∀ (K : Type) [Field K] (f : k →+* K)
-    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R] [IsNoetherianRing R]
-    (red : R →+* K), Function.Surjective red →
-    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
+-- Use the same Quiver instance as in the Mathlib-only challenge.
+attribute [-instance] CategoryTheory.catToReflQuiver
 
 /-- Ellia and Hartshorne's Conjecture C in the arbitrary-ramification formulation.
 The curve is a nonempty smooth geometrically integral closed subscheme of P³.

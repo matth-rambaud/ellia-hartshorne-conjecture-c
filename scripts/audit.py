@@ -67,7 +67,9 @@ def source_checks():
     require(common in statement, "Projective space definition differs")
     fibre, endpoint = rest.split("/-- A flat embedded lift over a characteristic-zero")
     require(fibre in statement, "Special fibre or lifting definition differs")
-    require(endpoint.split("  sorry")[0] in sources["Solution"], "Endpoint differs")
+    local, theorem = endpoint.split("/-- Ellia and Hartshorne")
+    require(local in statement, "Local-domain definition differs")
+    require(theorem.split("  sorry")[0] in sources["Solution"], "Endpoint differs")
     pending, visited = ["Solution"], set()
     suspicious = re.compile(
         r"\b(?:sorry|admit|sorryAx|axiom|unsafe|implemented_by|native_decide|run_tac|"

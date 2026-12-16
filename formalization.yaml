@@ -48,9 +48,9 @@ sources:
     authors: [The Stacks Project Authors]
     type: other
     id: "https://stacks.math.columbia.edu/"
-    location: "Tags 00PH and 01WX"
+    location: "Tags 00PH, 01WX, 0328, 03HV, 0559, 01V9 and 00FV"
     relationship: background
-    note: "Domination by a DVR and the invertible sheaf of a Cartier divisor."
+    note: "Domination by a DVR, Cartier divisors and the informal Hilbert scheme argument using a Cohen ring, flat base change and specialization to a closed point."
 
 related_formalizations:
   - id: "https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e"
@@ -103,9 +103,9 @@ review:
   notes: >-
     A separate agent compared the scheme, field, ramification and special-fibre
     quantifiers with the project manuscript. The comparison used the lifting
-    formulation supplied for this project. The original book preview did not
-    expose the full conjecture text to that review. No independent human peer
-    review is claimed.
+    formulation supplied for this project. A subsequent check of the printed
+    conjecture on page 75 confirmed the existential ground field quantifier
+    and the embedded lifting question. No independent human peer review is claimed.
 
 alignment:
   namespace: HartshorneC

@@ -6,6 +6,7 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-! Statement of the embedded lifting problem using actual Mathlib schemes. -/
 
@@ -93,6 +94,14 @@ even after extending the residue field. There is no bound on ramification. -/
 def NoCharZeroLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
   ∀ (K : Type) [Field K] (f : k →+* K)
     (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsDiscreteValuationRing R]
+    (red : R →+* K), Function.Surjective red →
+    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
+
+/-- A flat embedded lift over a characteristic-zero Noetherian local domain
+is excluded as well, even after any further extension of the residue field. -/
+def NoLocalLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
+  ∀ (K : Type) [Field K] (f : k →+* K)
+    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R] [IsNoetherianRing R]
     (red : R →+* K), Function.Surjective red →
     ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
 
