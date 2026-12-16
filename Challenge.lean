@@ -1,0 +1,105 @@
+module
+
+public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
+public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
+public import Mathlib.AlgebraicGeometry.Geometrically.Integral
+public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.RingTheory.DiscreteValuationRing.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.Basic
+
+/-!
+# Ellia and Hartshorne's Conjecture C
+
+For each prime we exhibit a nonsingular space curve in that characteristic
+which cannot be obtained as the special fibre of a flat embedded family
+over a characteristic-zero discrete valuation ring. The reduction can have
+arbitrary ramification and the residue field can be extended. The same
+curve works against all Noetherian local domains of characteristic zero.
+
+The field of definition is algebraically closed. No prime-field assertion
+is made. The question concerns the embedding into projective three-space.
+-/
+
+@[expose] public section
+
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
+
+namespace HartshorneC
+
+/-- The homogeneous degree grading of the polynomial ring in four variables. -/
+abbrev grading (R : Type) [CommRing R] := MvPolynomial.homogeneousSubmodule (Fin 4) R
+
+noncomputable instance (R : Type) [CommRing R] : GradedRing (grading R) :=
+  MvPolynomial.gradedAlgebra
+
+/-- Projective three-space over the integers as the Proj of that graded ring. -/
+noncomputable def universalProjectiveSpace : Scheme := Proj (grading ℤ)
+
+/-- The structural morphism to the spectrum of the integers. -/
+noncomputable def universalStructure : universalProjectiveSpace ⟶ Spec (.of ℤ) :=
+  Proj.toSpecZero (grading ℤ) ≫ Spec.map (CommRingCat.ofHom
+    ((GradedRing.projZeroRingHom' (grading ℤ)).comp MvPolynomial.C))
+
+/-- The canonical morphism from the spectrum of a ring to Spec ℤ. -/
+noncomputable def fromIntegers (R : CommRingCat) : Spec R ⟶ Spec (.of ℤ) :=
+  Spec.map (CommRingCat.ofHom (Int.castRingHom R))
+
+theorem fromIntegers_naturality {R S : CommRingCat} (f : R ⟶ S) :
+    Spec.map f ≫ fromIntegers R = fromIntegers S := by
+  rw [fromIntegers, fromIntegers, ← Spec.map_comp]
+  congr 1
+  ext n
+  simp
+
+/-- Projective three-space over `R`, by base change from polynomial Proj over the integers. -/
+noncomputable abbrev P3 (R : CommRingCat) : Scheme := pullback universalStructure (fromIntegers R)
+
+/-- The second projection of the base change to Spec R. -/
+noncomputable def structureMap (R : CommRingCat) : P3 R ⟶ Spec R :=
+  pullback.snd universalStructure (fromIntegers R)
+
+/-- The map of projective spaces induced by a coefficient homomorphism. -/
+noncomputable def ambientMap {R S : CommRingCat} (f : R ⟶ S) : P3 S ⟶ P3 R :=
+  pullback.lift (pullback.fst universalStructure (fromIntegers S)) (structureMap S ≫ Spec.map f)
+    (by rw [Category.assoc, fromIntegers_naturality]; exact pullback.condition)
+
+/-- A flat embedded lift with the specified special fibre, expressed by a Cartesian square. -/
+def HasFlatEmbeddedLift {k : CommRingCat} {C : Scheme} (i : C ⟶ P3 k) {R : CommRingCat} (red : R ⟶ k) : Prop :=
+  ∃ (X : Scheme) (j : X ⟶ P3 R) (u : C ⟶ X),
+    IsClosedImmersion j ∧ Flat (j ≫ structureMap R) ∧ IsPullback u i j (ambientMap red)
+
+/-- Allow arbitrary field extensions on the special fibre. -/
+noncomputable abbrev extended {k K : CommRingCat} {C : Scheme}
+    (i : C ⟶ P3 k) (f : k ⟶ K) :=
+  pullback.snd i (ambientMap f)
+
+/-- No flat lift over any mixed-characteristic discrete valuation ring,
+even after extending the residue field. There is no bound on ramification. -/
+def NoCharZeroLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
+  ∀ (K : Type) [Field K] (f : k →+* K)
+    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsDiscreteValuationRing R]
+    (red : R →+* K), Function.Surjective red →
+    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
+
+/-- A flat embedded lift over a characteristic-zero Noetherian local domain
+is excluded as well, even after any further extension of the residue field. -/
+def NoLocalLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
+  ∀ (K : Type) [Field K] (f : k →+* K)
+    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R] [IsNoetherianRing R]
+    (red : R →+* K), Function.Surjective red →
+    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
+
+/-- Ellia and Hartshorne's Conjecture C in the arbitrary-ramification formulation.
+The curve is a nonempty smooth geometrically integral closed subscheme of P³.
+Both lifting obstructions hold for this single embedding. -/
+theorem ellia_hartshorne_conjecture_c (p : ℕ) (hp : p.Prime) :
+    ∃ (k : Type) (_ : Field k), CharP k p ∧ IsAlgClosed k ∧
+      ∃ (C : Scheme) (i : C ⟶ P3 (.of k)),
+        Nonempty C ∧ IsClosedImmersion i ∧
+        SmoothOfRelativeDimension 1 (i ≫ structureMap (.of k)) ∧
+        GeometricallyIntegral (i ≫ structureMap (.of k)) ∧
+        NoCharZeroLift i ∧ NoLocalLift i := by
+  sorry
+
+end HartshorneC

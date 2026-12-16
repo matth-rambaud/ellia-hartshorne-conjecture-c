@@ -1,0 +1,117 @@
+version: v0.4
+
+project:
+  name: "Ellia–Hartshorne Conjecture C on lifting smooth space curves"
+  description: >-
+    In each prime characteristic there is an algebraically closed field and a
+    smooth geometrically integral curve in projective three-space over it whose
+    embedding has no flat lift to characteristic zero. The same curve works
+    over every characteristic-zero discrete valuation ring and every
+    characteristic-zero Noetherian local domain, with arbitrary extensions
+    of the residue field and arbitrary ramification. The proof encodes two
+    families of lines by a difference of divisor classes on a smooth surface.
+    A calculation at the crossings recovers the marked incidences from a
+    hypothetical lift, forcing the residue characteristic to vanish in a ring
+    where it is nonzero.
+  authors: [Matthieu Rambaud]
+  responsible_maintainers: [Matthieu Rambaud]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.AG]
+  msc2020: [14H50, 14D15]
+
+sources:
+  - title: "Smooth space curves with no embedded lifting to characteristic zero"
+    type: other
+    location: "Project manuscript of 16 December 2026, main theorem and two-divisor argument"
+    relationship: adapts
+    note: >-
+      The Lean proof uses the smaller two-row configuration, generic coefficients
+      and a single local numerator. It proves the obstruction to lifting to
+      characteristic zero over the bases in the abstract. The prime-field
+      refinement and the Hilbert-scheme formulation are outside the statement.
+  - title: "Smooth specializations of space curves: questions and examples"
+    authors: [Philippe Ellia, Robin Hartshorne]
+    type: paper
+    id: "https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75"
+    location: "Commutative Algebra and Algebraic Geometry, vol. 206 (1999), pp. 53–79, Conjecture C"
+    relationship: background
+    note: "The question is taken in its embedded lifting formulation with arbitrary ramification."
+  - title: "Deformation Theory"
+    authors: [Robin Hartshorne]
+    type: book
+    id: "10.1007/978-1-4419-1596-2"
+    location: "Remark 22.3.1 and the discussion of lifting following Remark 22.3.2"
+    relationship: background
+  - title: "The Stacks Project"
+    authors: [The Stacks Project Authors]
+    type: other
+    id: "https://stacks.math.columbia.edu/"
+    location: "Tags 00PH and 01WX"
+    relationship: background
+    note: "Domination by a DVR and the invertible sheaf of a Cartier divisor."
+
+related_formalizations:
+  - id: "https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e"
+    relationship: builds-on
+    note: >-
+      The solution uses the pinned Stacks Lean library for scheme theory,
+      cohomology, duality and divisors. The challenge imports Mathlib alone.
+
+status:
+  scope: >-
+    One embedding for each prime, over some algebraically closed field of that
+    characteristic. Lifts are flat closed subschemes with the specified
+    Cartesian special fibre after any field extension. This concerns embedded
+    lifting, with no assertion about abstract lifting, descent to the prime
+    field, a prescribed degree or genus, or the first Witt step.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: HartshorneC.ellia_hartshorne_conjecture_c
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6, GPT-6.1-sol, GPT-6.2-sol]
+      framework: OpenAI Codex
+      tool_setup: >-
+        A human directed the research and supplied the target and prior work.
+        Codex and delegated agents compared two approaches, wrote the Lean
+        files, integrated the proofs, compiled them with pinned dependencies
+        and checked the axiom lists. Python assisted with builds and audits.
+  spend_usd: not tracked
+
+fidelity:
+  divergences: >-
+    The adapted argument works over an algebraic closure of a function field
+    over the algebraic closure of the prime field. The selected theorem
+    explicitly treats DVRs and Noetherian local domains. The manuscript also
+    discusses finite-order obstructions, descent, the closure in the Hilbert
+    scheme and more general bases. These refinements are not asserted by the
+    selected declaration.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    A separate agent compared the scheme, field, ramification and special-fibre
+    quantifiers with the project manuscript. The comparison used the lifting
+    formulation supplied for this project. The original book preview did not
+    expose the full conjecture text to that review. No independent human peer
+    review is claimed.
+
+alignment:
+  namespace: HartshorneC
+  statements:
+    - source: "Ellia–Hartshorne Conjecture C, arbitrary-ramification lifting formulation"
+      lean: HartshorneC.ellia_hartshorne_conjecture_c
+      module: Solution
+      status: proved
+      note: "A counterexample in every positive characteristic, also excluding Noetherian local domain lifts."
