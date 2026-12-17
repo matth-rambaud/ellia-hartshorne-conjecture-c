@@ -1,7 +1,7 @@
 module
 
-public import HartshorneC.SurfaceCartierTwist
-public import HartshorneC.SurfaceBaseChange
+public import HartshorneC.PinchSurfaceCartierTwist
+public import HartshorneC.PinchSurfaceBaseChange
 public import HartshorneC.ArrangementSurface
 
 /-! Isolate the two-divisor argument from the choice and the lifting of

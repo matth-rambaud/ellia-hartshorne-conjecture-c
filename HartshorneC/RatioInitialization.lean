@@ -1,7 +1,7 @@
 module
 
 public import HartshorneC.RatioCharts
-public import HartshorneC.GlueTrunc
+public import HartshorneC.PinchGlueTrunc
 public import HartshorneC.DivisorFibreBase
 
 /-! Initial precision and the scalar data for an affine cover

@@ -1,7 +1,7 @@
 module
 
-public import HartshorneC.BranchSurface
-public import HartshorneC.LineSpecialUnionBaseChange
+public import HartshorneC.PinchBranchSurface
+public import HartshorneC.PinchLineSpecialUnionBaseChange
 public import StacksFrontier.RingTheory.Flat.ShortExact
 
 @[expose] public noncomputable section

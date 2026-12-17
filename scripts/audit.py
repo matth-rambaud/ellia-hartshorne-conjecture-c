@@ -11,25 +11,17 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((ROOT / "comparator.json").read_text())
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 NAMES = [
-    "HartshorneC.exists_configuration",
-    "HartshorneC.exists_labelled_surface",
-    "HartshorneC.char_determined_by_cyclic_successor",
-    "HartshorneC.Configuration.eventually_union_vanishing",
-    "HartshorneC.Configuration.exists_labelledSurface_interpolates",
-    "HartshorneC.BranchSheaf.node_criterion",
-    "HartshorneC.Ratios.Stage.split",
-    "HartshorneC.Ratios.recover_equations",
-    "HartshorneC.Configuration.markedLines_of_ratioStage",
-    "HartshorneC.LabelledSurface.no_pair_lift",
-    "HartshorneC.LabelledSurface.recover_after_extension",
-    "HartshorneC.ArrangementSurface.hasRecoveringDivisor_of_fieldExtendedBundleRecovery",
-    "HartshorneC.recoversLines_of_cartierCurveData",
-    "HartshorneC.RecoversLines.noCharZeroLift",
-    "HartshorneC.NoCharZeroLift.no_noetherian_lift",
-    "HartshorneC.eventually_good",
-    "HartshorneC.counterexample",
-    "HartshorneC.geometric_counterexample",
-    "HartshorneC.ellia_hartshorne_conjecture_c",
+    "HartshorneC.Full.exists_prime_counterexample",
+    "HartshorneC.ResidueFactorPilot.exists_noetherian_localDomain_surjective_factor",
+    "HartshorneC.PrimeLocalLiftPilot.finiteFlatLiftStage",
+    "HartshorneC.PrimeLocalLiftPilot.noLocalLift",
+    "HartshorneC.geometric_conjectureC",
+    "HartshorneC.prime_field_no_scheme_lift",
+    "HartshorneC.PointedFamily.lift_of_mem_closure",
+    "HartshorneC.HilbertSchemeAt.exists_chart",
+    "HartshorneC.comparison",
+    "HartshorneC.prime_field_hilbert_obstruction",
+    "HartshorneC.prime_field_no_local_lift",
 ]
 
 
@@ -60,17 +52,17 @@ def source_checks():
     require(all(i.startswith("Mathlib.") for i in imports.findall(challenge)),
             "Non-Mathlib challenge import")
     require(challenge.count("sorry") == 1, "Expected one statement placeholder")
-    # Check the literal definitions and theorem statement shared by both trees.
-    first, rest = challenge.split("/-- A flat embedded lift with the specified")
-    common = first[first.index("abbrev grading"):]
-    statement = sources["HartshorneC.Statement"]
-    require(common in statement, "Projective space definition differs")
-    fibre, endpoint = rest.split("/-- A flat embedded lift over a characteristic-zero")
-    require(fibre in statement, "Special fibre or lifting definition differs")
-    local, theorem = endpoint.split("/-- Ellia and Hartshorne")
-    require(local in statement, "Local-domain definition differs")
-    require(theorem.split("  sorry")[0] in sources["Solution"], "Endpoint differs")
-    pending, visited = ["Solution"], set()
+    start = "theorem prime_field_no_local_lift"
+    endpoint = challenge[challenge.index(start):].split("  sorry")[0]
+    require(endpoint in sources["Solution"], "Endpoint differs")
+    for marker in ["abbrev grading", "noncomputable def universalProjectiveSpace",
+                   "noncomputable def universalStructure", "noncomputable def fromIntegers",
+                   "noncomputable abbrev P3", "noncomputable def structureMap",
+                   "noncomputable def ambientMap", "def HasFlatEmbeddedLift",
+                   "noncomputable abbrev extended"]:
+        snippet = challenge[challenge.index(marker):].split("\n\n")[0]
+        require(snippet in sources["HartshorneC.Statement"], f"Definition differs: {marker}")
+    pending, visited = ["Comparison"], set()
     suspicious = re.compile(
         r"\b(?:sorry|admit|sorryAx|axiom|unsafe|implemented_by|native_decide|run_tac|"
         r"run_cmd|extern|opaque)\b"
@@ -91,11 +83,11 @@ def source_checks():
             if not dep.startswith(("Mathlib.", "StacksFrontier.")):
                 pending.append(dep)
     require(set(sources) == visited | {"Challenge"}, "Unreachable source files")
-    print(f"{len(visited)} files reached from Solution. Challenge is separate.", flush=True)
+    print(f"{len(visited)} files reached from Comparison. Challenge is separate.", flush=True)
 
 
 def check_axioms():
-    program = "module\nimport Solution\n" + "".join(f"#print axioms {n}\n" for n in NAMES)
+    program = "module\nimport Comparison\n" + "".join(f"#print axioms {n}\n" for n in NAMES)
     with tempfile.TemporaryDirectory() as tmp:
         audit = Path(tmp) / "Audit.lean"
         audit.write_text(program, encoding="utf-8")

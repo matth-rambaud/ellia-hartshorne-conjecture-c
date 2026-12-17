@@ -74,6 +74,7 @@ theorem smooth_dimension
     exact smooth_local_dimension n p y
   rw [topologicalKrullDim_eq_iSup_localKrullDim, iSup_congr hloc, iSup_const]
 
+
 theorem smooth_equidimensional {k : Type u} [Field k] {Y : Scheme.{u}}
     (n : ℕ) (p : Y ⟶ Spec (.of k)) [SmoothOfRelativeDimension n p] :
     Equidimensional Y := by

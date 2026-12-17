@@ -3,16 +3,13 @@ version: v0.4
 project:
   name: "Ellia–Hartshorne Conjecture C on lifting smooth space curves"
   description: >-
-    In each prime characteristic there is an algebraically closed field and a
-    smooth geometrically integral curve in projective three-space over it whose
-    embedding has no flat lift to characteristic zero. The same curve works
-    over every characteristic-zero discrete valuation ring and every
-    characteristic-zero Noetherian local domain, with arbitrary extensions
-    of the residue field and arbitrary ramification. The proof encodes two
-    families of lines by a difference of divisor classes on a smooth surface.
-    A calculation at the crossings recovers the marked incidences from a
-    hypothetical lift, forcing the residue characteristic to vanish in a ring
-    where it is nonzero.
+    For every prime p there exists a smooth geometrically integral curve
+    in projective three-space over the field with p elements whose embedding
+    admits no flat lift to characteristic zero. The same curve works after
+    every field extension over all characteristic-zero local domains,
+    including non-Noetherian ones. The proof recovers two families of lines
+    from a single divisor class. Their incidences force a contradiction
+    for every ramification index.
   authors: [Matthieu Rambaud]
   responsible_maintainers: [Matthieu Rambaud]
   license: Apache-2.0
@@ -22,15 +19,12 @@ classification:
   msc2020: [14H50, 14D15]
 
 sources:
-  - title: "Smooth space curves with no embedded lifting to characteristic zero"
+  - title: "Smooth space curves with no embedded lifting to characteristic zero - Proof of Conjecture C of Ellia and Hartshorne"
+    authors: [Matthieu Rambaud]
     type: other
-    location: "Project manuscript of 16 December 2026, main theorem and two-divisor argument"
-    relationship: adapts
-    note: >-
-      The Lean proof uses the smaller two-row configuration, generic coefficients
-      and a single local numerator. It proves the obstruction to lifting to
-      characteristic zero over the bases in the abstract. The prime-field
-      refinement and the Hilbert-scheme formulation are outside the statement.
+    id: "https://github.com/matth-rambaud/ellia-hartshorne-conjecture-c/blob/main/pdf/ellia_hartshorne_C.pdf"
+    location: "/pdf/ellia_hartshorne_C.pdf, Corollary 2"
+    relationship: formalizes
   - title: "Smooth specializations of space curves: questions and examples"
     authors: [Philippe Ellia, Robin Hartshorne]
     type: paper
@@ -42,9 +36,9 @@ sources:
     authors: [The Stacks Project Authors]
     type: other
     id: "https://stacks.math.columbia.edu/"
-    location: "Tags 00PH, 01WX, 0328, 03HV, 053E, 0559, 01V9 and 00FV"
+    location: "Tags 01ZM, 01ZP, 04AI, 05IN, 0328, 03HV, 054F"
     relationship: background
-    note: "Domination by a DVR, Cartier divisors and the informal Hilbert scheme argument using a Cohen ring, flat base change and specialization to a closed point."
+    note: "Finite presentation, Noetherian approximation, Cohen rings, specialization and valuation rings."
 
 related_formalizations:
   - id: "https://github.com/AxiomMath/Stacks/tree/0fda22615cc667db43a1f335ab21abba659c976e"
@@ -55,16 +49,17 @@ related_formalizations:
 
 status:
   scope: >-
-    One embedding for each prime, over some algebraically closed field of that
-    characteristic. Lifts are flat closed subschemes with the specified
-    Cartesian special fibre after any field extension. This concerns embedded
-    lifting, with no assertion about abstract lifting, descent to the prime
-    field, or a prescribed degree or genus.
+    For each prime the ground field is ZMod p. A single smooth geometrically
+    integral curve in projective three-space excludes every flat embedded lift
+    over a characteristic-zero local domain after every residue field extension.
+    The special fibre is specified by a Cartesian square. The supplementary
+    comparison in Proposition 3 uses a locally Noetherian parameter scheme
+    with its flat family and classifying maps. Corollary 2 is unconditional.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
   main_results:
-    - declaration: HartshorneC.ellia_hartshorne_conjecture_c
+    - declaration: HartshorneC.prime_field_no_local_lift
       file: Solution.lean
       sorry_count: 0
       axioms: [propext, Quot.sound, Classical.choice]
@@ -83,28 +78,19 @@ automation:
         and checked the axiom lists. Python assisted with builds and audits.
   spend_usd: not tracked
 
-fidelity:
-  divergences: >-
-    The adapted argument works over an algebraic closure of a function field
-    over the algebraic closure of the prime field. The selected theorem
-    explicitly treats DVRs and Noetherian local domains. The manuscript also
-    discusses descent, the closure in the Hilbert scheme and more general bases. These refinements are not asserted by the
-    selected declaration.
-
 review:
-  status: agent-reviewed
+  status: self-assessed
   notes: >-
-    A separate agent compared the scheme, field, ramification and special-fibre
-    quantifiers with the project manuscript. The comparison used the lifting
-    formulation supplied for this project. A subsequent check of the printed
-    conjecture on page 75 confirmed the existential ground field quantifier
-    and the embedded lifting question. No independent human peer review is claimed.
+    The statement was checked against the text of Conjecture C and the
+    quantifiers of Corollary 2. Separate agents contributed to the proofs
+    over arbitrary integral bases and local domains. No independent human
+    peer review is claimed.
 
 alignment:
   namespace: HartshorneC
   statements:
-    - source: "Ellia–Hartshorne Conjecture C, arbitrary-ramification lifting formulation"
-      lean: HartshorneC.ellia_hartshorne_conjecture_c
+    - source: "Corollary 2, prime-field obstruction to local liftings"
+      lean: HartshorneC.prime_field_no_local_lift
       module: Solution
       status: proved
-      note: "A counterexample in every positive characteristic, also excluding Noetherian local domain lifts."
+      note: "The local integral domain is arbitrary and the special field may be extended."

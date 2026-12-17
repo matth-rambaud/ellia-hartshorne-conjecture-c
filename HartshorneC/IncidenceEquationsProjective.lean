@@ -1,8 +1,8 @@
 module
 
 public import HartshorneC.IncidenceEquationsPolynomial
-public import HartshorneC.LineLift
-public import HartshorneC.LinePoint
+public import HartshorneC.PinchLineLift
+public import HartshorneC.PinchLinePoint
 
 @[expose] public noncomputable section
 

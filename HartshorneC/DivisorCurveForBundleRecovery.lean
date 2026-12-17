@@ -2,7 +2,7 @@ module
 
 public import HartshorneC.DivisorCurveFirstStage
 public import HartshorneC.DivisorCurveFieldExtension
-public import HartshorneC.CurveTwist
+public import HartshorneC.PinchCurveTwist
 public import HartshorneC.SmoothDimension
 
 @[expose] public noncomputable section

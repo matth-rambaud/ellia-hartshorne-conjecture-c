@@ -1,0 +1,974 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{tikz-cd}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Matthieu Rambaud},pdftitle={Smooth space curves with no embedded lifting to characteristic zero}}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{fieldcorollary}{Corollary of Proposition~\ref{prop:comparison}}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\F}{\mathbf F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\II}{\mathcal I}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ext}{\operatorname{Ext}}
+\newcommand{\HH}{\operatorname{Hilb}}
+\setlength{\emergencystretch}{1.2em}
+\title{Smooth space curves with no embedded lifting\\to characteristic zero}
+\author{Matthieu Rambaud (heavily AI-assisted)}
+\date{16 December 2026}
+\begin{document}
+\begin{center}
+{\LARGE Smooth space curves with no embedded lifting\\[3pt]to characteristic zero\par}
+\medskip
+{\large Proof of Conjecture C of Ellia and Hartshorne\par}
+\smallskip
+Matthieu Rambaud (heavily AI-assisted)\par
+\smallskip
+16 December 2026
+\end{center}
+\section{Conjecture C and the main results}
+\subsection{Embedded lifting and Ellia and Hartshorne's Conjecture C}
+\noindent We borrow the following exposition from the opening of \S3 of
+Ellia and Hartshorne \cite[pp.~74--75]{EH}.
+Let $k$ be a field of characteristic $p>0$. A $k$-scheme $X$ \emph{lifts
+to characteristic zero} if it occurs as the fibre of a flat family
+$\mathcal X\to T$ at a point $t$ with $\kappa(t)\simeq k$, where $T$ is
+integral and its generic point $\eta$ has residue field $F=\kappa(\eta)$
+of characteristic zero. Grothendieck \cite{FGA} proved that every smooth
+projective curve lifts as an abstract curve. In dimensions at least three,
+Serre \cite{Serre} constructed examples of varieties that do not lift.
+Raynaud \cite{Raynaud} and Lang \cite{Lang} gave examples in dimension two.
+Their surfaces are of general type with $c_2<0$, a combination impossible
+in characteristic zero.
+
+\medskip
+\noindent\textbf{Conjecture C} (Ellia--Hartshorne \cite[p.~75]{EH}, restated).
+\emph{For each prime $p$ there exist a field $k$ of characteristic $p$ and a
+nonsingular curve $C\subset\PP^3_k$ with the following property.
+There is no integral scheme $T$ with generic point $\eta$ of residue characteristic
+zero, a point $t\in T$ with $\kappa(t)\simeq k$, and a closed subscheme
+$\mathcal C\subset\PP^3_T$ flat over $T$ whose fibre at $t$ is $C$ as a
+closed subscheme of $\PP^3_k$ under that identification.}
+
+\smallskip
+The generic curve would lie in $\PP^3_F$ for $F=\kappa(\eta)$ of
+characteristic zero. The fibre at $t$ is $C$ over $k$ and becomes $C_K$ after a residue field extension $k\hookrightarrow K$ (p.~\pageref{sec:residue}).
+
+\subsection{The prime-field theorem and its formalized corollary}
+\begin{theorem}\label{thm:main}
+For every prime $p$ there exists a smooth geometrically integral curve
+$C\subset\PP^3_{\F_p}$ whose point in the Hilbert scheme
+$\mathcal H=\HH^{P_C}(\PP^3_{\Z})$ for its Hilbert polynomial $P_C$
+satisfies
+\[
+             [C]\notin\overline{|\mathcal H_{\mathbf Q}|}
+             \quad\text{in }|\mathcal H|.
+\]
+For every extension $K/\F_p$, the embedding $C_K\subset\PP^3_K$
+admits no flat embedded lifting to characteristic zero over any integral
+scheme.
+\end{theorem}
+\begin{corollary}[Prime-field obstruction to local liftings]\label{cor:prime}
+For each prime $p$ there exist a nonempty scheme $C_0$ and a closed
+immersion $i:C_0\hookrightarrow\PP^3_{\F_p}$ such that the composite
+$C_0\to\Spec\F_p$ is smooth of relative dimension one and geometrically
+integral. For every field $K$, field embedding $f:\F_p\hookrightarrow K$,
+local integral domain $R$ of characteristic zero, and surjective ring
+homomorphism $\mathrm{red}:R\twoheadrightarrow K$, there is no closed
+immersion $j:\mathcal X\hookrightarrow\PP^3_R$ with $\mathcal X$ flat
+over $R$ whose pullback along $\Spec(\mathrm{red})$ is the embedded
+base change $i_K$ of $i$ along $f$.
+\end{corollary}
+
+\begin{proof}[Proof of Conjecture~C]
+Take $k=\F_p$ and apply \Cref{cor:prime} to the pullback over $\OO_{T,t}$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{cor:prime} from \Cref{thm:main}]
+Use only the Hilbert scheme assertion of \Cref{thm:main}.
+Suppose that a lifting of $(C_0)_K$ over $R$ exists. By
+\Cref{lem:hilbert-specialization} in Appendix~\ref{app:field} it defines
+a morphism $h:\Spec R\to\mathcal H$, even if $R$ is non-Noetherian.
+The generic point maps into $\mathcal H_{\mathbf Q}$ since
+$\operatorname{Frac}(R)$ has characteristic zero. The closed point maps
+to $[C_0]$, since extension to $K$ leaves the underlying Hilbert point
+unchanged. Thus $[C_0]$ is a specialization of a point of
+$\mathcal H_{\mathbf Q}$, contradicting \Cref{thm:main}.
+\end{proof}
+
+\Cref{cor:prime} is formalized as
+\texttt{HartshorneC.prime\_field\_no\_local\_lift} in \texttt{Solution.lean}.
+
+\paragraph{The Hilbert scheme conclusion of Conjecture C.}
+Every irreducible component through $[C]$ in \Cref{thm:main} lies
+over $p$, by the elementary criterion of Appendix~\ref{app:components}.
+This gives the component assertion of Ellia and Hartshorne
+\cite[\S3, Conjecture C, p.~75]{EH} with a smooth prime-field point.
+
+\subsection{Equivalent tests for embedded lifting}\label{sec:comparison}
+A family in Conjecture~C may have a non-Noetherian base. The following
+criterion explains why a test using only discrete valuation rings suffices
+and where an extension of the residue field enters the proof.
+
+\begin{proposition}[Comparison of lifting conditions]\label{prop:comparison}
+Fix an embedded curve $C\subset\PP^3_k$ over a field of characteristic
+$p>0$. Let $x$ be the image of its classifying map
+$\Spec k\to\mathcal H=\HH^{P_C}(\PP^3_{\Z})$.
+All liftings below are flat and preserve the embedding. The following
+conditions are equivalent.
+\begin{enumerate}
+\item\label{test:exact} $C$ lifts over an integral scheme of generic characteristic zero
+with residue field $k$ at the specified point.
+\item\label{test:ext} For some extension $K/k$, the curve $C_K$ lifts in the sense of
+\textup{(1)} with residue field $K$.
+\item\label{test:local} For some extension $K/k$, the curve $C_K$ lifts over a local integral
+domain of characteristic zero with residue field $K$.
+\item\label{test:noeth} $C$ lifts over a Noetherian local integral domain of characteristic
+zero with residue field exactly $k$.
+\item\label{test:dvr} For some extension $K/k$, the curve $C_K$ lifts over a discrete
+valuation ring of characteristic zero with residue field $K$.
+\item\label{test:hilb} $x\in\overline{|\mathcal H_{\mathbf Q}|}$ in $|\mathcal H|$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Taking $K=k$ gives $(1)\Rightarrow(2)$. Passing to the local ring
+at the specified point, or taking its spectrum, gives $(2)\Leftrightarrow(3)$.
+
+\smallskip\noindent
+\emph{From a family to its Hilbert point, $(2)\Rightarrow(6)$.}
+Apply \Cref{lem:hilbert-specialization} to the family in (2).
+Its generic point has characteristic zero, so $x$ belongs to the
+closure in (6).
+
+\smallskip\noindent
+\emph{Recovering the prescribed residue field, $(6)\Rightarrow(4)$.}
+The Noetherian scheme $\mathcal H_{\mathbf Q}$ has finitely many
+irreducible components, so one of their generic points $y$ specializes
+to $x$. The field $\kappa(x)$ may be smaller than $k$. Choose a Cohen
+ring $W$ with residue field $k$ \cite[Tag 0328]{Stacks}. The given
+$k$-valued point defines a point $x'$ of $\mathcal H_W$ over $x$ with
+$\kappa(x')=k$. Since $W$ is torsion-free over $\Z$, the projection
+$\mathcal H_W\to\mathcal H$ is flat. By \cite[Tag 03HV]{Stacks}, a
+point $y'$ over $y$ specializes to $x'$. Let $Z$ be the reduced closure
+of $y'$ in $\mathcal H_W$. Then $\OO_{Z,x'}$ is a Noetherian local
+domain of characteristic zero with residue field $k$. Pulling back the
+universal family gives (4), which implies (1) by taking the spectrum.
+
+\smallskip\noindent
+\emph{The discrete valuation test, $(4)\Rightarrow(5)\Rightarrow(3)$.}
+Realize the specialization from the generic to the closed point of the
+Noetherian local spectrum in (4) by a discrete valuation ring
+\cite[Tag 054F]{Stacks}. Its residue field $K$ may extend $k$, so
+the pullback has special fibre $C_K$. This proves (5), and every
+discrete valuation ring is a local domain.
+\end{proof}
+
+\paragraph{Lean formulation.}
+In \texttt{Comparison.lean}, \texttt{prime\_field\_hilbert\_obstruction}
+applies to any flat embedded family over a locally Noetherian scheme.
+A point with the indicated fibre lies outside the closure of the
+characteristic-zero points. Taking the universal family gives the
+Hilbert scheme assertion of \Cref{thm:main}. For \Cref{prop:comparison},
+\texttt{comparison} also assumes the existence of the classifying maps
+used in $(2)\Rightarrow(6)$, after localization at the specified point.
+The construction of the Hilbert scheme is taken as background.
+The deduction of Conjecture~C in \texttt{SchemeComparison.lean} uses
+only localization and \Cref{cor:prime}.
+
+\subsection{What the comparison proves about the field of definition}
+The following consequence of \Cref{prop:comparison} explains why
+passing to an algebraically closed field is harmless in Conjecture~C
+and why the prime-field assertion of \Cref{thm:main} is a separate issue.
+
+\begin{fieldcorollary}[Field-extension invariance]
+For every field extension $L/k$, the embedding $C\subset\PP^3_k$
+lifts in the sense of Ellia and Hartshorne if and only if $C_L$ does.
+Consequently, for smooth curves one may require an algebraically closed
+ground field in Conjecture~C without changing the existence assertion.
+\end{fieldcorollary}
+\begin{proof}
+The two embeddings define the same point of the underlying Hilbert
+scheme. Apply \Cref{prop:comparison}(6) to each. In particular one
+may take $L=\overline{k}$, since smoothness survives base change.
+\end{proof}
+
+\paragraph{Geometric integrality.}
+If a smooth witness becomes disconnected over $\bar k$, at least one
+connected component over $\bar k$ is itself a witness. Indeed, suppose
+all the components lift. By \Cref{prop:comparison}(4) choose a local
+lifting ring $R_i$ for each component with residue field $\bar k$.
+Take the tensor product of these finitely many rings over $\Z$ and
+localize at the kernel of the map $\bigotimes_i R_i\to\bar k$ sending $\bigotimes_i a_i$ to $\prod_i\bar a_i$.
+This local ring is flat over $\Z$ since each $R_i$ is torsion-free.
+Quotient by a prime disjoint from $\Z\setminus\{0\}$ to get a common
+local domain of characteristic zero with residue field $\bar k$.
+The pulled-back families are pairwise disjoint, since their intersections
+are proper over the local base and miss the closed fibre. Their disjoint
+union would lift $C_{\bar k}$, a contradiction. A smooth connected curve
+over an algebraically closed field is geometrically integral.
+
+\paragraph{The prime field.}
+Over an imperfect field, regularity alone need not survive inseparable
+extensions. The construction in \Cref{thm:main} gives smooth curves
+defined over $\F_p$. Descent to the prime field requires a construction
+beyond the field-extension argument above.
+
+\subsection{Idea of the proof of \texorpdfstring{\Cref{thm:main}}{Theorem 1}}
+\subsubsection{Encoding incidences in a single smooth curve}
+Section~\ref{sec:graph} represents the points and lines of a finite
+projective plane by two families of lines in $\PP^3$. Their intersections
+encode incidences that force $p$ to vanish in the coefficient ring.
+On a smooth surface containing the lines, we choose a smooth curve
+whose divisor class records the difference of the two families up to a
+hyperplane twist. The difficulty is to recover both families from
+this one class. Section~\ref{sec:two-divisors} does so by a quadratic
+calculation at the crossings, valid also in characteristic two.
+Section~\ref{sec:transfer} applies this calculation to a hypothetical
+specialization and derives a contradiction.
+
+\subsubsection{Why the proof bypasses Conjecture \texorpdfstring{B$'$}{B'}}
+In \Cref{thm:main} the special surface is smooth, and
+\Cref{thm:recover-difference} recovers two divisors from one class.
+The obstruction lies in their incidences. In the projection argument
+one seeks to recover the normalization of a singular surface.
+
+\paragraph{The proposed implication.}
+Ellia and Hartshorne \cite[Remark 3.1, pp.~75--76]{EH} propose to
+construct a nonliftable curve by projecting a smooth nonliftable
+surface $Y$ to an integral nonnormal surface $X_0$ of degree $s$.
+Their Conjecture B$'$ bounds the degree of a smooth limit curve on
+such a surface when the other surfaces in the family are normal
+and have the minimal degree of a containing surface.
+
+Here is the conditional argument. Suppose the projection is finite
+birational over an algebraically closed field and that for arbitrarily large $f$ a smooth geometrically integral member of
+$|fH|$ on $Y$, with $H$ the pullback of a hyperplane, maps
+isomorphically to a curve $C_0$. Assume also that in any lifting of
+such a pair over a discrete valuation ring, a nonnormal generic
+surface would give a lifting of $Y$ by simultaneous normalization.
+These assumptions are understood after the residue extensions needed
+for the valuation test, with $Y$ still nonliftable. Under these
+hypotheses Conjecture B$'$ rules out a lifting of $C_0$ for large $f$.
+
+Indeed, $d=fs$ and adjunction gives
+$g=1+(d^2+(H\cdot K_Y)d)/(2s)$. In a hypothetical lifting, pass
+to a discrete valuation ring by \Cref{prop:comparison}. The generic
+curve is smooth and geometrically integral by openness and properness.
+If it lay on no surface of degree at most $s$, the characteristic-zero
+genus bound of Gruson and Peskine \cite{GP} would give
+$g\le d^2/(2s+2)+O_s(d)$, impossible for large $f$.
+A primitive degree-$s$ equation containing the generic curve extends
+over the valuation ring and vanishes on the whole flat family.
+Primitivity gives a flat family of hypersurfaces because the equation
+remains nonzero modulo the uniformizer. Its reduction defines $X_0$ by B\'ezout, since $d>s^2$.
+The same argument excludes smaller degrees, also after finite
+extension of the generic field. The generic surface
+must be normal by the normalization hypothesis. Conjecture B$'$
+would now give $d\le\phi(s)$, contrary to the choice of $f$.
+
+\paragraph{How much of the degree bound would suffice.}
+For each fixed projection one only needs boundedness of the degrees
+of the projected curves above that occur in mixed characteristic
+with normal generic surface. The bound could depend on the projection.
+Even this restricted version would address only the normal case.
+Ellia and Hartshorne explicitly assume the simultaneous normalization
+step for the other case in \cite[Remark 3.1]{EH}. The proof here uses
+neither assertion and makes no claim to a degree bound in Conjecture B$'$.
+
+\subsubsection{The two fibres and the residue field}\label{sec:residue}
+Suppose that a family $\mathcal C\subset\PP^3_T$ as in Conjecture~C
+exists. Fix the identification $\kappa(t)=k$. The fibre condition is
+\[
+  \mathcal C_t=\mathcal C\times_T\Spec k=C\quad\text{in }\PP^3_k.
+\]
+We now follow this same family through a change of base. Let
+$g:\Spec R\to T$ send the closed point $s$ of a valuation ring $R$ to
+$t$ and its generic point $\xi$ to $\eta$. Put $K=\kappa(s)$ and
+$F_R=\kappa(\xi)$. The local map $\OO_{T,t}\to R$ induces a field
+embedding $f:k\hookrightarrow K$. The relevant ring maps are
+\[
+\begin{tikzcd}[column sep=large,row sep=large]
+\OO_{T,t}\arrow[r]\arrow[d,two heads] & R\arrow[r,hook]\arrow[d,two heads,"\mathrm{red}"]&
+F_R=\operatorname{Frac}(R)\quad(\operatorname{char}F_R=0)\\
+k=\kappa(t)\arrow[r,hook,"f"'] & K=R/\mathfrak m_R &
+\operatorname{char}K=\operatorname{char}k=p .
+\end{tikzcd}
+\]
+The two maps out of $R$ describe different fibres. The inclusion into
+$F_R$ gives the generic fibre, obtained from $\mathcal C_\eta$ by
+extending $F=\kappa(\eta)$ to $F_R$. Reduction modulo $\mathfrak m_R$
+gives the special fibre. There is no assumption that $f$ is surjective.
+
+\medskip
+\paragraph{The special fibre after base change.}
+Write $\mathcal X=\mathcal C\times_T\Spec R$. Since the map
+$\Spec K\to T$ factors through $\Spec k$, associativity of fibre
+products gives
+\[
+  \mathcal X_s
+  =\mathcal X\times_{\Spec R}\Spec K
+  \simeq\mathcal C_t\times_{\Spec k}\Spec K
+  = C_K .
+\]
+This identification respects the embedding. Both squares below are
+Cartesian, with vertical arrows induced by $\mathrm{red}$.
+\[
+\begin{tikzcd}[column sep=huge,row sep=large]
+C_K\arrow[r,hook,"i_K"]\arrow[d] & \PP^3_K\arrow[r]\arrow[d]&
+\Spec K\arrow[d,"\Spec(\mathrm{red})"]\\
+\mathcal X\arrow[r,hook,"j"'] & \PP^3_R\arrow[r]&\Spec R
+\end{tikzcd}
+\]
+Thus $\mathcal C_t=C$ over $k$, while $\mathcal X_s=C_K$ over $K$.
+For $K=k$ and $f=\mathrm{id}_k$ these conditions coincide. For
+$k=\F_p$ and $K=\F_{p^2}$, for instance, the same equations are
+read with coefficients in the larger residue field.
+
+\medskip
+\subsubsection{The special fibre in the formalization of \texorpdfstring{\Cref{cor:prime}}{Corollary 2}}
+The Lean proof uses Noetherian approximation. A hypothetical family
+over $R$ is finitely presented by
+\cite[Tag 05IN]{Stacks}. Its embedding descends to a finitely generated
+$\Z$-subalgebra $A\subset R$, and flatness holds after enlarging $A$
+\cite[Tags 01ZM, 01ZP, 04AI]{Stacks}. The composite $A\to R\to K$
+need not be surjective. The formal proof factors it through a
+Noetherian local domain $B$ of characteristic zero with $B\twoheadrightarrow K$,
+preserving the embedded fibre. The discrete valuation obstruction then
+applies over $B$ with residue field $K$.
+
+In Lean, \texttt{red : R \(\to\)+* K}
+denotes a unital ring homomorphism. The hypothesis
+\texttt{Function.Surjective red} makes its kernel maximal since $K$ is
+a field. Locality of $R$ then identifies this kernel with $\mathfrak m_R$.
+The expression \texttt{extended} applies $f$ to the original embedding
+$i$, giving $i_K$. The predicate \texttt{HasFlatEmbeddedLift} requires
+a flat family with the left Cartesian square above. The theorem chooses
+$i$ before quantifying over $K$ and $R$, so the obstruction still applies
+when a specialization enlarges the residue field.
+
+The hypothesis in Section~\ref{sec:transfer} that the
+special fibre over $R$ be $C_K$ refers to the upper left corner of the
+diagram. The original fibre $C$ over $k$ need only be specified once,
+before choosing the valuation ring.
+
+\section{Incidences that force the characteristic}\label{sec:graph}
+Put $q=p^3$, $h=p^2+p+1$, and $T=\{t\in\F_q^\times:t^h=1\}$.
+The map $z\mapsto z^{p-1}$ identifies $\F_q^\times/\F_p^\times$
+with $T$. Since $h-p(p+1)=1$, raising to $p+1$ permutes $T$.
+Regard $\F_q$ as a three-dimensional $\F_p$-vector space.
+The points of its projective plane correspond to classes $[z]$ of
+nonzero elements, and the lines correspond to classes $[w]$ with
+incidence given by $\Tr_{\F_q/\F_p}(wz)=0$. This uses the
+nondegeneracy of the trace pairing for a finite separable extension.
+Writing $t=z^{p-1}$ and $u=w^{p-1}$ gives the equivalent equation
+\begin{equation}\label{eq:trace}
+ 1+ut+u^{p+1}t^{p+1}=0,
+\end{equation}
+by division by $wz$. Thus this plane is realized by the affine points
+$(t,t^{p+1})$ and the lines $1+uX+u^{p+1}Y=0$ over $\F_q$.
+Explicitly, for an $\F_p$-basis $z_1,z_2,z_3$ of $\F_q$, the matrix
+with columns $(z_i,z_i^p,z_i^{p^2})^{\mathsf t}$ is invertible.
+Otherwise a nonzero additive polynomial of degree at most $p^2$
+would vanish on all of $\F_q$. The corresponding projective change
+of coordinates sends $[z]$ to $[z:z^p:z^{p^2}]=[1:t:t^{p+1}]$.
+
+Write $\F_q^4=U\oplus V$ as the sum of the first and last two
+coordinate spaces. We view projective points as one-dimensional
+subspaces. Consider the following two families of lines.
+\begin{itemize}
+\item $A$ consists of the joins $A_t$ of $[t:1]\in\PP(U)$ to
+$[t^{p+1}:1]\in\PP(V)$ for $t\in T$, and one more join $A_*$ of the
+points $[1:0]$ on the two coordinate lines.
+\item $B$ consists of $B_U=\PP(U)$, $B_V=\PP(V)$ and the projectivized
+ graphs $B_u$ of the maps
+\[
+ M_u=\begin{pmatrix}-u&-1\\0&u^{p+1}\end{pmatrix}\colon U\longrightarrow V
+ \qquad(u\in T).
+\]
+\end{itemize}
+The joins are pairwise disjoint since their endpoints are distinct
+on each coordinate line. The matrices $M_u$ and their pairwise
+differences for distinct indices are invertible, so the lines of $B$
+are pairwise disjoint. A graph meets a join precisely when the induced
+projectivity sends its first endpoint to its second. Thus $A_t$ meets
+$B_u$ exactly in \eqref{eq:trace}, and $A_*$ meets all the graphs.
+Every join meets both coordinate lines. No three lines meet. The
+$p$-power Frobenius permutes $t$ and $u$ within $T$, so the two
+reduced unions $A$ and $B$ descend separately to $\F_p$.
+
+\begin{lemma}\label{lem:ring}
+Let $\Lambda$ be a local Artinian ring whose residue field contains
+$\F_q$. Suppose the labelled lines above lift to relative lines in
+$\PP^3_\Lambda$, with every indicated crossing lifting to an
+intersection section over $\Lambda$. Then $p\cdot1_\Lambda=0$.
+\end{lemma}
+\begin{proof}
+The lifts of $B_U,B_V$ give a decomposition $\Lambda^4=U'\oplus V'$
+into two free summands of rank two, since this holds on reduction.
+Every lifted join is spanned by its two intersection sections with
+these lines, by Nakayama's lemma. Choose bases putting both endpoints
+of $A_*$ at $[1:0]$. The other endpoints have coordinates
+$[x_t:1]$ and $[y_t:1]$, because they are distinct from these on
+reduction. Each lifted $B_u$ is the graph of an invertible linear
+map $U'\to V'$, since both projections are isomorphisms on reduction.
+Its intersection section with $A_*$ makes this map upper triangular.
+Indeed, the projection of that section to each summand is a unit
+multiple of the first basis vector. Both diagonal entries are units.
+It follows that each crossing of $A_t$ with $B_u$ gives an exact
+affine equation $y_t=a_u x_t+b_u$ over $\Lambda$. Here the projection
+of the section onto either summand is again primitive, as may be
+checked modulo the maximal ideal.
+
+We have recovered all the incidences of the plane over $\F_p$, with
+the required distinctness and nonincidences on reduction. Any change
+of the endpoint coordinates made above induces independent affine
+coordinate changes on reduction. We need only the following part of
+the plane. Use labels in $\PP^2(\F_p)$ with coordinates $[X:Y:Z]$ and
+$i\in\Z/p\Z$, $j\in\{0,1\}$,
+\[
+\begin{aligned}
+ P_{ij}&=[i:j:1],& E&=[1:0:0],& F&=[0:1:0],& D&=[1:1:0],\\
+ L_\infty&=V(Z),& R_j&=V(Y-jZ),& V_i&=V(X-iZ),& T_i&=V(X-Y-iZ).
+\end{aligned}
+\]
+Such labels are available by choosing a basis of $\F_q$ over
+$\F_p$.
+The two lifted points $E,F$ form a basis, in homogeneous representatives,
+of the kernel of the lifted equation of $L_\infty$ since they do so
+on reduction. Put this line at infinity and these two points at the
+horizontal and vertical directions. The lifted points $P_{ij}$ are
+still affine. The two rows are horizontal and their heights differ by
+a unit. The direction $D$ has both coordinates units on the line at
+infinity. Translation and rescaling by units therefore make the rows
+$y=0,1$ and the slope of $D$ equal to $1$. Write $x=c_i$ for the
+vertical $V_i$. Then $P_{ij}=(c_i,j)$. The diagonal $T_i$ passes
+through $P_{i0}$ and $P_{i+1,1}$, so
+\begin{equation}\label{eq:add}
+ c_{i+1}=c_i+1\qquad(i\in\Z/p\Z).
+\end{equation}
+Summing gives $p\cdot1_\Lambda=0$. All normalized coefficients are
+units whenever their reductions are nonzero. The argument works in
+particular for the Fano plane when $p=2$.
+\end{proof}
+
+\section{Recovering two divisors from their difference}
+\label{sec:two-divisors}
+
+The next argument explains how to recover the individual lines from a
+single divisor class. Let $S$ be a smooth projective integral surface
+over a field $k$.
+Let $A$ and $B$ be smooth effective divisors, possibly disconnected, meeting
+transversely in a finite scheme $Z$. Put $Y=A+B$. Write $\omega_S$ for
+the canonical bundle. We will use the two conditions
+\begin{equation}\label{eq:divisor-conditions}
+ H^1(S,\mathcal O_S(Y))=0,\qquad
+ H^0(S,\omega_S(-Y))\longrightarrow H^0(Z,\omega_S(-Y)|_Z)
+ \ \text{surjective}.
+\end{equation}
+
+\begin{lemma}\label{lem:node-injection}
+Under the surjectivity assumption in \eqref{eq:divisor-conditions}, the composite
+\[
+ H^0(Z,\mathcal O_Z(2Y))
+   \xrightarrow{\partial_1} H^1(Y,\mathcal O_Y(2Y))
+   \xrightarrow{\partial_2} H^2(S,\mathcal O_S(Y))
+\]
+is injective. The two connecting maps arise by splicing the short exact
+sequences in
+\[
+ 0\longrightarrow \mathcal O_S(Y)
+ \longrightarrow \mathcal O_S(2Y)
+ \longrightarrow \mathcal O_A(2Y)\oplus\mathcal O_B(2Y)
+ \longrightarrow \mathcal O_Z(2Y)\longrightarrow 0.
+\]
+The middle arrow is restriction to both branches and the last arrow
+takes the difference of the restrictions.
+\end{lemma}
+
+\begin{proof}
+Write $a,b$ for the canonical sections cutting out $A,B$. The twisted
+Koszul resolution of $\OO_Z(2Y)$ is
+\[
+ 0\to\OO_S(Y)\xrightarrow{(-b,a)}
+ \OO_S(2Y-A)\oplus\OO_S(2Y-B)
+ \xrightarrow{(a,b)}\OO_S(2Y)\to\OO_Z(2Y)\to0.
+\]
+Map this resolution to the two-extension in the statement. In order
+from left to right the four vertical maps on nonzero terms are
+\[
+ \mathrm{id},\qquad (u,v)\longmapsto bv,\qquad
+ r\longmapsto (r|_A,0),\qquad \mathrm{id}.
+\]
+The squares commute since $a|_A=b|_B=0$. Thus the two sequences
+represent the same Yoneda class. By functorial Serre duality the
+transpose of the composite boundary is, up to sign, pushout of
+this class along $\OO_S(Y)\to\omega_S$. Applying
+$\mathcal H om(-,\omega_S)$ to the Koszul resolution gives sheaf
+Ext only in degree two and identifies the resulting map with
+\[
+ H^0(S,\omega_S(-Y))\longrightarrow
+ \Ext^2_S(\OO_Z(2Y),\omega_S)
+ \simeq H^0(Z,\omega_S(-Y)|_Z).
+\]
+Indeed a section representing the pushout on the leftmost Koszul term
+maps to its class modulo $(a,b)$. This is precisely restriction. Its
+surjectivity proves injectivity of the composite boundary.
+\end{proof}
+
+\begin{theorem}\label{thm:recover-difference}
+Assume \eqref{eq:divisor-conditions}. Let $R$ be a discrete valuation
+ring with uniformizer $\pi$ and residue field $k$. Put $R_j=R/(\pi^j)$.
+Suppose that a smooth projective lifting $\mathcal S$ of $S$ over
+$R_{2r+1}$, $r\ge1$, carries a lifting $\mathcal L$ of $\OO_S(A-B)$.
+Write $S_j=\mathcal S\times_{R_{2r+1}}R_j$.
+Then $A$ and $B$ lift separately to effective relative Cartier
+divisors on $S_{r+1}$ whose difference represents $\mathcal L|_{S_{r+1}}$.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal L_j=\mathcal L|_{S_j}$. Fix $1\le m\le r$ and suppose $A_m,B_m$ have been
+constructed, with an isomorphism
+$\mathcal L_m\simeq\mathcal O_{S_m}(A_m-B_m)$. Set $Y_m=A_m+B_m$.
+We construct $A_{m+1},B_{m+1}$. The initial data on $S_1$ are supplied by hypothesis. At the $m$th
+step we use the given surface and bundle only through $S_{2m+1}$.
+
+Use an affine open covering of $S_{2m+1}$, with one neighborhood for
+each point of $Z$ containing no other point of $Z$. All other opens
+avoid at least one of $A,B$. In particular no overlap of distinct
+opens contains a node. Shrink the opens as necessary to trivialize
+the relevant bundles and to have equations for the given divisors.
+Choose lifts $f_i,g_i$ of local equations of $A_m,B_m$ and frames $e_i$
+of $\mathcal L_{2m+1}$ so that
+\[
+ \sigma_i=(f_i/g_i)e_i
+\]
+agree modulo $\pi^m$ as meromorphic sections. This uses the chosen
+isomorphism on $S_m$. We compute ratios off $Y$. Functions with
+specified poles along $Y$ are determined there, since equations
+lifting the local equations of $A$ and $B$ remain nonzerodivisors
+on each thickening by flatness over the corresponding $R_j$.
+
+On $S_{2m}$ the ratios have the form
+\[
+ \sigma_i/\sigma_j=1+\pi^m h_{ij},\qquad
+ h_{ij}\in\mathcal O_{S_m}(Y_m)(U_i\cap U_j).
+\]
+Here and below multiplication by $\pi^a$ identifies, as modules,
+$\mathcal O_{S_b}$ with the ideal $\pi^a\mathcal O_{S_{a+b}}$.
+For the pole bound, the numerator
+$f_i g_j(e_i/e_j)-f_jg_i$ vanishes modulo $\pi^m$ off $Y$, hence
+everywhere. After division by $\pi^m$, the denominator $f_jg_i$
+cuts out $Y_m$ on the overlap. Since $(\pi^m)^2=0$ on $S_{2m}$, the
+$h_{ij}$ form an additive cocycle. The first condition in
+\eqref{eq:divisor-conditions} gives $H^1(S_m,\mathcal O_{S_m}(Y_m))=0$
+by the filtration by powers of $\pi$. The affine cover computes this
+cohomology since $S_m$ is separated. Thus $h_{ij}=\eta_j-\eta_i$,
+with $\eta_i=t_i/(f_i g_i)$ on $S_m$. Lift the regular functions $t_i$
+to the affine opens of $S_{2m+1}$. Multiplying $\sigma_i$ by
+$1+\pi^m t_i/(f_i g_i)$ makes the sections agree on $S_{2m}$.
+
+We now choose representatives $\tau_i$ on $S_{2m+1}$ of those
+corrected sections on $S_{2m}$. Choose one prescription per open,
+either one if both functions are units. Where $g_i$ is a unit use
+$(f_i+\pi^m t_i/g_i)e_i/g_i$. Where $f_i$ is a unit we can use
+$f_i e_i/(g_i-\pi^m t_i/f_i)$, which agrees with the correction modulo
+$\pi^{2m}$. On an open containing a node $P$, put $x=f_i$, $y=g_i$,
+$t=t_i$ and take
+\[
+ \tau_i=\frac{x}{y}\left(1+\frac{\pi^m t}{xy}\right)e_i.
+\]
+All representatives have the prescribed reduction modulo $\pi^{2m}$.
+Thus
+\[
+ \tau_i/\tau_j=1+\pi^{2m}\xi_{ij}
+\]
+defines an additive cocycle on $S\setminus Y$. We claim that it
+is a cocycle in $\mathcal O_S(2Y)$, and that its image in
+$H^1(Y,\mathcal O_Y(2Y))$ is, up to sign, $\partial_1$ of the
+node values $t(P)^2$ expressed in the frames $1/(xy)^2$.
+
+Indeed, where both representatives are ratios of ordinary local
+equations of simple zeros and poles, the preceding numerator argument
+gives $\xi_{ij}\in\mathcal O_S(Y)$. On a node neighborhood the
+representative has this simple form wherever $y$ is a unit. Where
+$x$ is a unit, we have the exact identity on the complement of $Y$
+in $S_{2m+1}$
+\[
+ \frac{x}{y}\left(1+\frac{\pi^m t}{xy}\right)
+   =\frac{x}{y-\pi^m t/x}
+      \left(1-\frac{\pi^{2m}t^2}{x^2y^2}\right).
+\]
+Thus on overlaps the extra coefficient modulo $\mathcal O_S(Y)$
+is zero along $A$, and along $B$ it is $-t^2/(xy)^2$ for the
+numerator representative, with the opposite sign for the denominator.
+These computations cover every overlap. In
+$\mathcal O_A(2Y)\oplus\mathcal O_B(2Y)$ take the local pair
+$(0,-t^2/(xy)^2)$ on each node neighborhood and $(0,0)$ elsewhere.
+Here $1/(xy)^2$ is a frame of $\OO_S(2Y)$, restricted as a frame
+before multiplying by the coefficient. The differences of these pairs
+are exactly the reduction of the cocycle modulo
+$\mathcal O_S(Y)$, with the sign determined by the \v{C}ech convention.
+The difference of the two branches at $P$ is $t(P)^2$ in the indicated
+frame. This proves the claim.
+
+The class on $Y$ comes from $H^1(S,\mathcal O_S(2Y))$, so $\partial_2$
+kills it. Lemma~\ref{lem:node-injection} shows that $t(P)^2=0$ at every
+node. Since $Z$ is reduced, $t(P)=0$ for all $P$. No factor of $2$ occurs. In characteristic two the coefficient of
+the square is still a unit.
+
+On each node neighborhood, modulo $\pi$ write $t=a y+b x$ locally,
+and lift the coefficients to the thickening. Modulo $\pi^{m+1}$ the
+corrected section is then
+\[
+ \frac{x+\pi^m a}{y-\pi^m b}\,e_i.
+\]
+We have now expressed all corrected sections as ratios of ordinary
+local equations lifting the given equations modulo $\pi^m$, agreeing as
+meromorphic sections on $S_{m+1}$. Their numerators and denominators
+define relative Cartier divisors, by the local criterion for flatness
+applied to lifts of nonzerodivisors on the special fibre. They glue
+separately. Indeed, after cross multiplication, reduce modulo a local
+numerator. Its corresponding denominator is a nonzerodivisor on that
+quotient by transversality on the special fibre and flatness. This
+gives divisibility by the numerator, and the reverse divisibility
+follows by interchanging the opens. The same proof applies to the
+denominators. The resulting divisors have difference representing
+$\mathcal L_{m+1}$ by construction. This completes the induction.
+\end{proof}
+
+\section{Passing from a smooth space curve to the configuration}
+\label{sec:transfer}
+We will use the construction of Section~\ref{sec:graph} over the prime
+field. We may also work over an algebraically closed field and use only
+the points and lines occurring in \eqref{eq:add}, together with
+$A_*,B_U,B_V$. Denote the field of construction by $k$. Put
+$Y=A\cup B$, $Z=A\cap B$ and write $H$ for a hyperplane class.
+All cohomology conditions below are
+preserved by field extension.
+
+\subsection{Choice of the two divisors on a smooth surface}
+Take a smooth degree-$d$ surface $S$ containing $Y$, for a sufficiently
+large $d$. Such a surface exists over $\F_p$ by Gunther's theorem
+\cite[Corollary 1.4]{Gunther}. Indeed the local embedding dimension on
+$Y$ is one on the smooth stratum and two at the finitely many nodes,
+so the maximum of stratum dimension plus embedding dimension is
+$2<3$. Over an infinite algebraically closed field the elementary
+incidence argument is given in Section~\ref{sec:degrees}.
+A smooth hypersurface in $\PP^3$ is geometrically integral, since two
+positive-degree factors over the algebraic closure would meet.
+At a node the two lines have distinct tangent directions on the smooth
+surface, hence meet transversely. In particular $Y=A+B$ on $S$.
+
+The hypotheses \eqref{eq:divisor-conditions} hold uniformly for such
+$S$ of sufficiently large degree. Adjunction gives $\omega_S=\OO_S((d-4)H)$, and we have the exact sequence on projective space
+\begin{equation}\label{eq:idealY}
+ 0\longrightarrow\OO_{\PP^3}(-4)\longrightarrow\II_Y(d-4)
+ \longrightarrow\omega_S(-Y)\longrightarrow0,
+\end{equation}
+where sheaves on $S$ are understood to be pushed forward. Serre
+vanishing for the fixed ideal $\II_Y$ and duality on $S$ give
+$H^1(S,\OO_S(Y))=0$. Also, for $d$ large the restriction
+\[
+ H^0(\PP^3,\II_Y(d-4))\longrightarrow
+ H^0(Z,\II_Y(d-4)\otimes\OO_Z)
+\]
+is onto, by Serre vanishing for the fixed kernel before twisting.
+The target surjects onto $H^0(Z,\omega_S(-Y)|_Z)$ by right exactness
+of tensor product and finiteness of $Z$. This proves both conditions.
+
+\subsection{Choosing a smooth curve in the required divisor class}
+Take $n$ sufficiently large and choose a smooth member
+\begin{equation}\label{eq:curve}
+                 C\in |nH+A-B|.
+\end{equation}
+Over $\F_p$ this is possible by Wang's theorem
+\cite[Theorem 1.2]{Wang}, with fixed bundle $\OO_S(A-B)$, very ample
+bundle $\OO_S(H)$ and empty excluded subset. Over an algebraically
+closed field it follows from ordinary Bertini for a very ample system.
+Serre vanishing, followed by duality on $S$, gives
+\begin{equation}\label{eq:curvevan}
+ H^1(S,\OO_S(-C))= H^1(S,\OO_S(dH-C))=0.
+\end{equation}
+Indeed the dual groups are the first cohomologies of
+$\OO_S((n+d-4)H+A-B)$ and $\OO_S((n-4)H+A-B)$.
+After extension to the algebraic closure, the first vanishing and the
+divisor sequence give $H^0(C_{\bar k},\OO_{C_{\bar k}})=\bar k$, since $C$ has positive
+degree. Hence $C$ is geometrically connected and smooth, and therefore
+geometrically integral. From
+\[
+ 0\longrightarrow\OO_{\PP^3}\longrightarrow\II_C(d)
+   \longrightarrow\OO_S(dH-C)\longrightarrow0
+\]
+we obtain $H^1(\PP^3,\II_C(d))=0$.
+
+\subsection{Recovering the surface and its line bundle}
+To test a specialization, let $R$ be any discrete valuation ring of
+mixed characteristic $(0,p)$ with residue field $K$ extending $k$.
+Choose a uniformizer $\pi$, put $e=v_\pi(p)$, and set $R_j=R/(\pi^j)$.
+Suppose a flat closed subscheme of $\PP^3_R$ has special fibre $C_K$.
+Write $\mathcal C$ for its restriction to $R_{2e+1}$. We may assume that $K$
+contains $\F_q$. Otherwise take the finite separable compositum
+$K'=K\F_q$ inside an algebraic closure. Lift the monic minimal polynomial
+of a primitive element of $K'/K$ to $R$ and adjoin a root. The resulting
+finite free ring is a domain by irreducibility on reduction and Gauss's
+lemma. It is local with maximal ideal generated by $\pi$, since its
+reduction is the field $K'$. Thus it is a discrete valuation ring with
+the same $e$, and the alleged lift survives the base change.
+
+Write $\mathcal C_j$ for the curve over $R_j$. Its ambient ideal sheaf is
+flat over $R_j$ since both structure sheaves are flat. Multiplication
+by $\pi^j$ and reduction give, at each step,
+\[
+ 0\longrightarrow \II_{C_K}(d)\longrightarrow
+ \II_{\mathcal C_{j+1}}(d)\longrightarrow
+ \II_{\mathcal C_j}(d)\longrightarrow0.
+\]
+The vanishing just proved lifts the equation of $S_K$ to a form
+of degree $d$ vanishing on $\mathcal C$. Its zero scheme $\mathcal S$
+is a smooth projective lifting of $S_K$. Indeed a lift of a regular
+hypersurface equation over this Artinian base cuts out a flat
+hypersurface, and its sole fibre is smooth.
+
+The ideal of $\mathcal C$ on $\mathcal S$ is flat over the base and
+reduces to the invertible ideal $\OO_{S_K}(-C_K)$. A local generator
+on the fibre lifts to a generator by Nakayama's lemma. The kernel of
+the resulting surjection from $\OO_{\mathcal S}$ reduces to zero by
+flatness of the ideal, hence is zero. Thus $\mathcal C$ is relative
+Cartier and $\OO_{\mathcal S}(\mathcal C-nH)$ lifts $\OO_{S_K}(A_K-B_K)$.
+Theorem~\ref{thm:recover-difference}, with $r=e$, now gives separate
+lifts of $A_K$ and $B_K$ on $S_{e+1}$.
+
+\subsection{Recovering the incidence equations}
+Let $\Lambda=R_{e+1}$. Each of the two lifted divisors splits into its
+labelled components, since its lines are disjoint within that family
+and nilpotent thickenings preserve the underlying topological space.
+Each component is a relative line. Indeed, for a line $\ell$ we have
+$H^1(\PP^3_K,\II_\ell(1))=0$. The same lifting argument as for the
+surface lifts its two defining linear equations. They generate the
+ideal by Nakayama's lemma and are independent on reduction.
+
+At a crossing the local equations of the two components on the smooth
+relative surface reduce to a regular sequence. Thus their intersection
+is flat over $\Lambda$ by the fibre criterion for flatness, applied
+twice. It is finite by properness and quasi-finiteness and has one
+reduced rational point as special fibre. Its algebra is therefore free
+of rank one over $\Lambda$ and is generated by its unit, giving an
+intersection section. Lemma~\ref{lem:ring} forces $p=0$ in $R_{e+1}$,
+contrary to $v_\pi(p)=e$. This contradiction holds for every $e$.
+
+\subsection{Conclusion of the proof of \texorpdfstring{\Cref{thm:main}}{Theorem 1}}
+The contradiction holds for every residue extension $K/\F_p$ and
+every ramification index. Thus condition~(5) of \Cref{prop:comparison}
+fails for $C$. The failure of~(6) puts its Hilbert point outside
+$\overline{|\mathcal H_{\mathbf Q}|}$, and the failure of~(2) excludes
+every embedded lifting after any field extension. This proves
+\Cref{thm:main}.\hfill$\square$
+
+\section{Effective degrees over the algebraic closure}\label{sec:degrees}
+Over $\overline{\F}_p$ we can discard all the points and lines of the
+plane except the ones used to derive \eqref{eq:add}. The resulting
+configuration, retaining the three extra space lines $A_*,B_U,B_V$,
+still suffices for Lemma~\ref{lem:ring}. It need not descend to $\F_p$.
+Write $a=2p+4$, $b=2p+5$ for the sizes of the two families, $N=a+b$
+and $E_0$ for the number of nodes. We claim that we can choose
+\[
+ d=2N+2,\qquad n=d+b+1.
+\]
+The proof here concerns the geometric construction. The prime-field
+existence assertion in Theorem~\ref{thm:main} uses asymptotic Bertini.
+
+For any union $W$ of $r\ge 1$ distinct lines without a triple
+point we have
+\[
+ H^1(\mathbf P^3,\mathcal I_W(t))=0\quad(t\ge r-1),\qquad
+ \mathcal I_W(t)\ \text{globally generated}\quad(t\ge r).
+\]
+For the vanishing, remove one line $\ell$ to obtain $W'$ and let
+$D=\ell\cap W'$. Restriction gives
+\[
+ 0\longrightarrow\mathcal I_W(t)\longrightarrow\mathcal I_{W'}(t)
+   \longrightarrow\mathcal O_\ell(t)(-D)\longrightarrow0.
+\]
+The last arrow is surjective on global sections for $t\ge r-1$.
+Indeed, multiply one linear equation through each component of $W'$
+and then multiply by arbitrary forms of degree $t-r+1$. On $\ell$
+a skew component allows all linear forms, and a meeting component
+allows exactly the multiples of the linear factor at the intersection.
+These products span the required space. Induction proves vanishing.
+
+For generation at a point $P$, multiply one linear equation through
+each line missing $P$, all factors nonzero at $P$. If $P$ lies on
+one line, include a linear generator of its ideal. At a node on two
+lines the ideal of their union is generated by a plane equation
+and a product of two linear forms. Multiply each generator by the
+factors already chosen. This gives generators in degrees at most
+$r$ at every point, and the degree can be increased by factors
+nonzero at $P$.
+
+For $W=Y$ and $P$ a node, multiply each of the two local generators
+just described for the pair of lines at $P$ by the \emph{square}
+of the product of the $N-2$ factors for the lines missing $P$.
+At any other node $Q$, at least one factor corresponds to a line
+through $Q$, so the resulting section belongs to
+$\mathfrak m_Q\mathcal I_{Y,Q}$. Indeed, after removing one copy
+of that factor the remaining product still vanishes on all of $Y$.
+At $P$ the new generators still span the fibre. This proves that
+sections of $\mathcal I_Y(t)$ surject onto its fibres at all the
+nodes simultaneously for $t\ge 2N-2$. Taking $t=d-4$ verifies
+the two cohomological conditions in \eqref{eq:divisor-conditions},
+using \eqref{eq:idealY}.
+
+It remains to justify the choice of a smooth $S$ at this degree.
+Off $Y$, products of sections of $\II_Y(d-1)$ with linear forms span
+all first jets. At any smooth point of $Y$, sections of $\II_Y(d)$
+span its conormal fibre of dimension two, which maps injectively into
+the ambient cotangent fibre. At a node the ideal is locally $(z,xy)$,
+so the image has dimension one. Thus singularity at a given point
+imposes respectively $4,2,1$ independent conditions on the linear
+system over strata of dimensions $3,1,0$. By the incidence dimension
+bound a general member is smooth everywhere.
+
+Finally $\mathcal O_S(tH-B)$ is generated for $t\ge b$ and has
+vanishing $H^1$ for $t\ge b-1$, by restriction of $\mathcal I_B(t)$
+with kernel $\mathcal O_{\mathbf P^3}(t-d)$. In the sequence
+\[
+ 0\longrightarrow\mathcal O_S(tH-B)
+ \longrightarrow\mathcal O_S(tH+A-B)
+ \longrightarrow\mathcal O_A(tH+A-B)\longrightarrow0,
+\]
+the last term restricts on each line $\ell\subset A$ to a line
+bundle of degree $t+2-d-\ell\cdot B$, by adjunction. Since
+$\ell\cdot B\le b$ and these lines are disjoint, the middle term
+has vanishing $H^1$ for $t\ge d+b-3$ and is generated for
+$t\ge d+b-2$. Thus the stated value of $n$ gives very ampleness
+by tensoring a generated bundle with $\mathcal O_S(H)$, and
+the two vanishings for the curve follow by taking $t=n-4$ and
+$t=n+d-4$ and using duality.
+
+For the smaller configuration, the plane diagram
+has $3+2(p+1)+3p+3p=8p+5$ incidences, counting the line at infinity,
+the rows, the verticals and the diagonals respectively. The vertex
+$A_*$ contributes $b$ further edges and $B_U,B_V$ contribute
+$2(a-1)$ more, so that $E_0=14p+16$ in total.
+Thus $d=8p+20$, $n=10p+26$,
+and the resulting smooth curve has
+\[
+ \deg C=nd-1=80p^2+408p+519,\qquad
+ g(C)=720p^3+5336p^2+13148p+10790.
+\]
+Indeed $H\cdot(A-B)=-1$ and $(A-B)^2=N(2-d)-2E_0$, so
+$2g(C)-2=n^2d-2n+N(2-d)-2E_0+(d-4)(nd-1)$ by adjunction.
+For $p=2$ the two families have $8$ and $9$ lines with $44$
+intersections. The choices $d=36$, $n=46$ give degree $1655$
+and genus $64190$.
+
+\clearpage
+\appendix
+\section{Background on specialization in the Hilbert scheme}\label{app:field}
+We recall two standard facts. The first takes a hypothetical lifting
+to a specialization, as required in the deduction of \Cref{cor:prime}
+and in the implication $(2)\Rightarrow(6)$ of \Cref{prop:comparison}.
+The second translates the closure condition into a statement about
+irreducible components.
+\subsection{The classifying map used in \texorpdfstring{\Cref{cor:prime,prop:comparison}}{Corollary 2 and Proposition 3}}
+Let $C\subset\PP^3_k$ have Hilbert polynomial $P$, and let
+$\mathcal H=\HH^P(\PP^3_{\Z})$. Write $x$ for the image of
+$h_C:\Spec k\to\mathcal H$. We use the defining property of the
+Hilbert scheme. A flat, finitely presented family of closed subschemes
+of projective space with fibre polynomial $P$ determines a unique
+map to $\mathcal H$, compatibly with base change.
+
+\begin{lemma}[Specialization of the classifying point]\label{lem:hilbert-specialization}
+Let $T$ be integral with generic point $\eta$, let $t\in T$, and put
+$K=\kappa(t)$. Suppose $k\hookrightarrow K$ and let
+$\mathcal D\subset\PP^3_T$ be flat over $T$ with embedded fibre $C_K$
+at $t$. Then the family defines a morphism $h:T\to\mathcal H$ and
+\[
+ h(t)=x\in\overline{\{h(\eta)\}}.
+\]
+\end{lemma}
+\begin{proof}
+The morphism $\mathcal D\to T$ is projective, hence quasi-compact,
+separated and of finite type. Flatness over the integral base gives
+local finite presentation by \cite[Tag 05IN]{Stacks}, hence finite
+presentation. The Hilbert polynomial of a flat projective family of
+finite presentation is locally constant. Since $T$ is connected, it
+equals the polynomial of $C_K$, which is $P$ by field extension.
+This gives $h$. Its restriction to $\Spec K$ at $t$ is
+$\Spec K\to\Spec k\xrightarrow{h_C}\mathcal H$ by the defining
+property. This composite has image $x$, even when $K$ is larger
+than $k$. Finally, continuity preserves the specialization
+$\eta\leadsto t$.
+\end{proof}
+
+\subsection{How to recognize components lying over a prime}
+\label{app:components}
+For the component assertion following \Cref{thm:main}, only the
+following topological observation is needed. A point $x$ of the fibre
+over $p$ lies outside $\overline{|\mathcal H_{\mathbf Q}|}$ if and
+only if every irreducible component through $x$ lies over $p$.
+Indeed, a component meeting the generic fibre has generic point in
+that fibre. Conversely, there are only finitely many components,
+since $\mathcal H$ is Noetherian. The union of the components meeting
+the generic fibre is therefore closed and is exactly its closure.
+Every remaining component through $x$ maps to $p$, since the image
+of its generic point is a closed point of $\Spec\Z$ specializing to $p$.
+
+\clearpage
+\renewcommand{\refname}{References}
+\raggedright
+\begin{thebibliography}{Sta}
+\bibitem[EH]{EH}
+Ph.~Ellia and R.~Hartshorne,
+\emph{Smooth specializations of space curves: questions and examples},
+in F.~Van Oystaeyen (ed.), \emph{Commutative Algebra and Algebraic
+Geometry}, Lecture Notes in Pure and Applied Mathematics \textbf{206},
+Marcel Dekker, New York (1999), 53--79.
+\href{https://books.google.fr/books?id=KI7AcWnNOA4C&pg=PA75}{Section 3, p.~75}.
+\bibitem[FGA]{FGA}
+A.~Grothendieck, \emph{Géométrie formelle et géométrie algébrique},
+FGA, Séminaire Bourbaki, exp.~182 (1958/59), May 1959,
+\href{https://www.numdam.org/item/SB_1958-1960__5__193_0/}{Théorème~9, Corollaire~4}.
+\bibitem[GP]{GP}
+L.~Gruson and C.~Peskine, \emph{Genre des courbes de l'espace projectif},
+in \emph{Algebraic Geometry}, Lecture Notes in Mathematics
+\textbf{687}, Springer (1978), 31--59.
+\bibitem[G]{Gunther}
+J.~Gunther, \emph{Random hypersurfaces and embedding curves in surfaces
+over finite fields}, \href{https://arxiv.org/abs/1510.04733v2}{arXiv:1510.04733v2},
+Corollary 1.4.
+\bibitem[L]{Lang}
+W.~E.~Lang, \emph{Examples of surfaces of general type with vector fields},
+in \emph{Arithmetic and Geometry}, vol.~II, Birkhäuser (1983), 167--173.
+\bibitem[R]{Raynaud}
+M.~Raynaud, \emph{Contre-exemple au “Vanishing Theorem” en
+caractéristique $p>0$}, in \emph{C.~P.~Ramanujam --- A Tribute},
+Springer (1978), 273--278.
+\bibitem[S]{Serre}
+J.-P.~Serre, \href{https://doi.org/10.1073/pnas.47.1.108}{\emph{Exemples de
+variétés projectives en caractéristique $p$ non relevables en
+caractéristique zéro}}, Proc. Natl. Acad. Sci. USA \textbf{47} (1961), 108--109.
+\bibitem[Sta]{Stacks}
+The Stacks Project Authors, \emph{The Stacks Project},
+\href{https://stacks.math.columbia.edu/tag/01ZM}{Tags 01ZM},
+\href{https://stacks.math.columbia.edu/tag/01ZP}{01ZP},
+\href{https://stacks.math.columbia.edu/tag/04AI}{04AI},
+\href{https://stacks.math.columbia.edu/tag/05IN}{05IN},
+\href{https://stacks.math.columbia.edu/tag/0328}{0328},
+\href{https://stacks.math.columbia.edu/tag/03HV}{03HV} and
+\href{https://stacks.math.columbia.edu/tag/054F}{054F}.
+\bibitem[W]{Wang}
+X.~Wang, \emph{Smoothing of 1-cycles over finite fields},
+\href{https://arxiv.org/abs/2210.12013}{arXiv:2210.12013}, Theorem 1.2.
+\end{thebibliography}
+\end{document}

@@ -1,8 +1,8 @@
 module
 
 public import HartshorneC.IncidenceBertiniJacobian
-public import HartshorneC.SurfaceFlat
-public import HartshorneC.LineProjective
+public import HartshorneC.PinchSurfaceFlat
+public import HartshorneC.PinchLineProjective
 public import Mathlib.RingTheory.RingHom.StandardSmooth
 public import Mathlib.RingTheory.Smooth.StandardSmooth
 

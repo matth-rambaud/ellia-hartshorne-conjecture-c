@@ -97,6 +97,7 @@ theorem difference_restrict' (C : CartierChart I U) (E : CartierChart J U) (h : 
         (narrow h C.positive) (narrow h E.negative)).val :=
   C.difference_restrict E h
 
+
 theorem difference_transition (C : CartierChart I U) (E : CartierChart J U)
     (D : CartierChart I V) (F : CartierChart J V) (h : W ≤ U) (l : W ≤ V)
     (e : Γ(X,W)) (he : act (differenceTwist I J) (W := W) e (narrow l (D.difference F)).val = (narrow h (C.difference E)).val) :

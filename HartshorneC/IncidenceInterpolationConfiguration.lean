@@ -3,7 +3,7 @@ module
 public import HartshorneC.IncidenceInterpolation
 public import HartshorneC.Configuration
 public import HartshorneC.IncidenceAdapted
-public import HartshorneC.LineAlgebra
+public import HartshorneC.PinchLineAlgebra
 public import Mathlib.LinearAlgebra.Matrix.Dual
 
 @[expose] public noncomputable section

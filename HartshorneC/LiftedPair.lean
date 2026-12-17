@@ -1,8 +1,8 @@
 module
 
 public import HartshorneC.SurfaceRecovery
-public import HartshorneC.SurfaceFlat
-public import HartshorneC.SurfaceBaseChangeCharts
+public import HartshorneC.PinchSurfaceFlat
+public import HartshorneC.PinchSurfaceBaseChangeCharts
 
 /-! Any equation on a special fibre with surjective restriction map lifts to
 an actual flat hypersurface containing the given thickened curve. -/

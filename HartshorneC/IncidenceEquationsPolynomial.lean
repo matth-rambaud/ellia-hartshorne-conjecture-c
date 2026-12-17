@@ -1,7 +1,7 @@
 module
 
 public import HartshorneC.IncidenceEquations
-public import HartshorneC.LineAlgebra
+public import HartshorneC.PinchLineAlgebra
 import Mathlib.Tactic.FinCases
 
 @[expose] public noncomputable section

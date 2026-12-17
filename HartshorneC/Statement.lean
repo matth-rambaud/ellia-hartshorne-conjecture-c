@@ -6,7 +6,6 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
 
 /-! Statement of the embedded lifting problem using actual Mathlib schemes. -/
 
@@ -16,21 +15,17 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 
 namespace HartshorneC
 
-/-- The homogeneous degree grading of the polynomial ring in four variables. -/
 abbrev grading (R : Type) [CommRing R] := MvPolynomial.homogeneousSubmodule (Fin 4) R
 
 noncomputable instance (R : Type) [CommRing R] : GradedRing (grading R) :=
   MvPolynomial.gradedAlgebra
 
-/-- Projective three-space over the integers as the Proj of that graded ring. -/
 noncomputable def universalProjectiveSpace : Scheme := Proj (grading ℤ)
 
-/-- The structural morphism to the spectrum of the integers. -/
 noncomputable def universalStructure : universalProjectiveSpace ⟶ Spec (.of ℤ) :=
   Proj.toSpecZero (grading ℤ) ≫ Spec.map (CommRingCat.ofHom
     ((GradedRing.projZeroRingHom' (grading ℤ)).comp MvPolynomial.C))
 
-/-- The canonical morphism from the spectrum of a ring to Spec ℤ. -/
 noncomputable def fromIntegers (R : CommRingCat) : Spec R ⟶ Spec (.of ℤ) :=
   Spec.map (CommRingCat.ofHom (Int.castRingHom R))
 
@@ -44,11 +39,9 @@ theorem fromIntegers_naturality {R S : CommRingCat} (f : R ⟶ S) :
 /-- Projective three-space over `R`, by base change from polynomial Proj over the integers. -/
 noncomputable abbrev P3 (R : CommRingCat) : Scheme := pullback universalStructure (fromIntegers R)
 
-/-- The second projection of the base change to Spec R. -/
 noncomputable def structureMap (R : CommRingCat) : P3 R ⟶ Spec R :=
   pullback.snd universalStructure (fromIntegers R)
 
-/-- The map of projective spaces induced by a coefficient homomorphism. -/
 noncomputable def ambientMap {R S : CommRingCat} (f : R ⟶ S) : P3 S ⟶ P3 R :=
   pullback.lift (pullback.fst universalStructure (fromIntegers S)) (structureMap S ≫ Spec.map f)
     (by rw [Category.assoc, fromIntegers_naturality]; exact pullback.condition)
@@ -94,14 +87,6 @@ even after extending the residue field. There is no bound on ramification. -/
 def NoCharZeroLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
   ∀ (K : Type) [Field K] (f : k →+* K)
     (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsDiscreteValuationRing R]
-    (red : R →+* K), Function.Surjective red →
-    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
-
-/-- A flat embedded lift over a characteristic-zero Noetherian local domain
-is excluded as well, even after any further extension of the residue field. -/
-def NoLocalLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
-  ∀ (K : Type) [Field K] (f : k →+* K)
-    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R] [IsNoetherianRing R]
     (red : R →+* K), Function.Surjective red →
     ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
 

@@ -1,6 +1,6 @@
 module
 
-public import HartshorneC.LineIntersectionMarked
+public import HartshorneC.PinchLineIntersectionMarked
 
 /-! A pair of effective Cartier lifts of the two colour classes is impossible
 past the ramification index. No crossings have to be chosen on the lift. -/

@@ -1,7 +1,7 @@
 module
 
 public import HartshorneC.IncidenceBertiniSurface
-public import HartshorneC.SurfaceGeometry
+public import HartshorneC.PinchSurfaceGeometry
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 
 @[expose] public noncomputable section

@@ -6,19 +6,15 @@ public import Mathlib.AlgebraicGeometry.Geometrically.Integral
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Mathlib.FieldTheory.IsAlgClosed.Basic
+public import Mathlib.Algebra.Field.ZMod
 
 /-!
 # Ellia and Hartshorne's Conjecture C
 
-For each prime we exhibit a nonsingular space curve in that characteristic
-which cannot be obtained as the special fibre of a flat embedded family
-over a characteristic-zero discrete valuation ring. The reduction can have
-arbitrary ramification and the residue field can be extended. The same
-curve works against all Noetherian local domains of characteristic zero.
-
-The field of definition is algebraically closed. No prime-field assertion
-is made. The question concerns the embedding into projective three-space.
+For every prime there is a smooth geometrically integral space curve over
+the prime field admitting no embedded flat lifting to characteristic zero.
+The obstruction persists after every field extension. The local integral
+domain may be non-Noetherian and there is no restriction on ramification.
 -/
 
 @[expose] public section
@@ -74,32 +70,18 @@ noncomputable abbrev extended {k K : CommRingCat} {C : Scheme}
     (i : C ⟶ P3 k) (f : k ⟶ K) :=
   pullback.snd i (ambientMap f)
 
-/-- No flat lift over any mixed-characteristic discrete valuation ring,
-even after extending the residue field. There is no bound on ramification. -/
-def NoCharZeroLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
-  ∀ (K : Type) [Field K] (f : k →+* K)
-    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsDiscreteValuationRing R]
-    (red : R →+* K), Function.Surjective red →
-    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
-
-/-- A flat embedded lift over a characteristic-zero Noetherian local domain
-is excluded as well, even after any further extension of the residue field. -/
-def NoLocalLift {k : Type} [Field k] {C : Scheme} (i : C ⟶ P3 (.of k)) : Prop :=
-  ∀ (K : Type) [Field K] (f : k →+* K)
-    (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R] [IsNoetherianRing R]
-    (red : R →+* K), Function.Surjective red →
-    ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red)
-
-/-- Ellia and Hartshorne's Conjecture C in the arbitrary-ramification formulation.
-The curve is a nonempty smooth geometrically integral closed subscheme of P³.
-Both lifting obstructions hold for this single embedding. -/
-theorem ellia_hartshorne_conjecture_c (p : ℕ) (hp : p.Prime) :
-    ∃ (k : Type) (_ : Field k), CharP k p ∧ IsAlgClosed k ∧
-      ∃ (C : Scheme) (i : C ⟶ P3 (.of k)),
-        Nonempty C ∧ IsClosedImmersion i ∧
-        SmoothOfRelativeDimension 1 (i ≫ structureMap (.of k)) ∧
-        GeometricallyIntegral (i ≫ structureMap (.of k)) ∧
-        NoCharZeroLift i ∧ NoLocalLift i := by
+/-- A single prime-field curve for each prime, with no restriction on
+the local domain beyond characteristic zero. -/
+theorem prime_field_no_local_lift (p : ℕ) (hp : p.Prime) :
+    letI : Fact p.Prime := ⟨hp⟩
+    ∃ (C : Scheme) (i : C ⟶ P3 (.of (ZMod p))),
+      Nonempty C ∧ IsClosedImmersion i ∧
+      SmoothOfRelativeDimension 1 (i ≫ structureMap (.of (ZMod p))) ∧
+      GeometricallyIntegral (i ≫ structureMap (.of (ZMod p))) ∧
+      ∀ (K : Type) [Field K] (f : ZMod p →+* K)
+        (R : Type) [CommRing R] [IsDomain R] [CharZero R] [IsLocalRing R]
+        (red : R →+* K), Function.Surjective red →
+        ¬ HasFlatEmbeddedLift (extended i (CommRingCat.ofHom f)) (CommRingCat.ofHom red) := by
   sorry
 
 end HartshorneC

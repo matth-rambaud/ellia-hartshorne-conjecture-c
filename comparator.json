@@ -2,7 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "HartshorneC.ellia_hartshorne_conjecture_c"
+    "HartshorneC.prime_field_no_local_lift"
   ],
   "permitted_axioms": [
     "propext",

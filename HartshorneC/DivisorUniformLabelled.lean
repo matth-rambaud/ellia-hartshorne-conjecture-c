@@ -1,8 +1,8 @@
 module
 
 public import HartshorneC.IncidenceCartierRecover
-public import HartshorneC.BranchSurface
-public import HartshorneC.CurveTwist
+public import HartshorneC.PinchBranchSurface
+public import HartshorneC.PinchCurveTwist
 
 @[expose] public noncomputable section
 

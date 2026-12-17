@@ -3,7 +3,7 @@ module
 public import HartshorneC.DivisorVanishingSmoothForm
 public import HartshorneC.DivisorUniformField
 public import HartshorneC.IncidenceCartierAmbient
-public import HartshorneC.CurveTwist
+public import HartshorneC.PinchCurveTwist
 
 /-! The canonical class of the marked hypersurface and the uniform
 vanishing for its union of lines. -/

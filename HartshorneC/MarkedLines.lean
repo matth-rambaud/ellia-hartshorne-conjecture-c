@@ -1,6 +1,6 @@
 module
 
-public import HartshorneC.LineConfiguration
+public import HartshorneC.PinchLineConfiguration
 
 /-! Marked line lifts in projective space over a truncated DVR. -/
 

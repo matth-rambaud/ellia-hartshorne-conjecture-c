@@ -1,7 +1,7 @@
 module
 
 public import HartshorneC.IncidenceBertiniSmooth
-public import HartshorneC.LinePoint
+public import HartshorneC.PinchLinePoint
 
 @[expose] public noncomputable section
 

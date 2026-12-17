@@ -1,6 +1,6 @@
 module
 
-public import HartshorneC.LineSpecialUnion
+public import HartshorneC.PinchLineSpecialUnion
 public import HartshorneC.IncidenceBertiniIntersectionDivisors
 
 /-! No simultaneous relative Cartier lift beyond the ramification index. -/

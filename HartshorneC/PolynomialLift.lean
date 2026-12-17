@@ -3,7 +3,7 @@ module
 public import HartshorneC.ProjectiveModel
 public import HartshorneC.Ramification
 public import HartshorneC.MarkedLines
-public import HartshorneC.TwistLift
+public import HartshorneC.PinchTwistLift
 
 /-! Transfer from the actual embedded lifting problem to polynomial projective
 space at exactly the finite orders used in the two-divisor argument. -/
